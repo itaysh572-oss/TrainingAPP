@@ -1,0 +1,147 @@
+// The meet prep plan, from the "Powerlifting meet prep program" doc (Dec 14 2026).
+// Line: date | flags | lifts | note.  Flags: O optional (alt day after ~), A full accessories,
+// H half accessory sets, L 1-2 accessories at half sets, N no accessories.
+// Lifts: KEY:sets x reps @ kg / RPE, groups split by commas, lifts by semicolons.
+import { parseDay, addDays, ymd, r25 } from './core.js';
+
+export const EX = {
+  SQ: 'Squat (Barbell)', PSQ: 'Paused Squat (Barbell)', BP: 'Bench Press (Barbell)',
+  SD: 'Deadlift (Barbell)', PSD: 'Paused Deadlift (Barbell)',
+};
+const FAMILY = { SQ: 'squat', PSQ: 'squat', BP: 'bench', SD: 'dead', PSD: 'dead' };
+export const PLAN_START = '2026-12-13'; // Sunday, week 0
+
+const RAW = `
+2026-12-15|O,N|BP:2x3@75/6;PSD:3x2@155/6
+2026-12-16|A|SQ:1x4@122.5/8,2x4@110/7;BP:1x5@82.5/8,2x5@75/7
+2026-12-17|A|SD:1x3@172.5/8,2x3@162.5/7
+2026-12-19|A|PSQ:3x4@97.5/7;BP:4x4@75/7|Do 2 sets of paused squat if your legs are still tired.
+2026-12-21|A|PSD:3x3@145/7
+2026-12-23|A|SQ:1x4@130/8,2x4@117.5/7;BP:1x5@82.5/8,2x5@77.5/7|Bench top set can be 87.5 if Wed 16 Dec's 82.5x5 felt RPE 8 or easier.
+2026-12-24|A|SD:1x3@185/8,2x3@167.5/7
+2026-12-26|A|PSQ:3x4@105/7;BP:4x4@77.5/7
+2026-12-27|O~2026-12-29,N|SQ:2x3@105/6;BP:3x3@70/6;SD:2x2@157.5/6
+2026-12-28|A|PSD:3x3@147.5/7
+2026-12-30|A|SQ:1x4@132.5/8,2x4@120/7;BP:1x5@85/8,2x5@80/7
+2026-12-31|A|SD:1x3@187.5/8,2x3@170/7
+2027-01-02|A|PSQ:3x4@105/7;BP:4x4@80/7
+2027-01-03|O~2027-01-05,N|SQ:2x3@105/6;BP:3x3@72.5/6;SD:2x2@160/6
+2027-01-04|A|PSD:3x3@150/7
+2027-01-06|A|SQ:1x4@135/8,2x4@122.5/7;BP:1x5@87.5/8,2x5@82.5/7
+2027-01-07|A|SD:1x3@190/8,2x3@170/7
+2027-01-09|A|PSQ:3x4@107.5/7;BP:4x4@82.5/7
+2027-01-10|O~2027-01-12,N|SQ:2x3@107.5/6;BP:3x3@75/6;SD:2x2@162.5/6
+2027-01-11|A|PSD:3x3@152.5/7
+2027-01-13|A|SQ:1x4@137.5/8,2x4@125/7;BP:1x5@90/8,2x5@85/7
+2027-01-14|A|SD:1x3@192.5/8,2x3@172.5/7
+2027-01-16|A|PSQ:3x4@110/7;BP:4x4@85/7
+2027-01-17|O~2027-01-19,N|SQ:2x3@110/6;BP:3x3@77.5/6;SD:2x2@162.5/6
+2027-01-18|A|PSD:3x3@155/7
+2027-01-20|H|SQ:2x4@125/6;BP:2x5@80/6
+2027-01-21|H|SD:2x3@172.5/6
+2027-01-23|H|PSQ:2x4@110/6;BP:3x4@80/6
+2027-01-25|H|PSD:2x3@155/6
+2027-01-27|A|SQ:1x4@140/8.5,2x4@125/7;BP:1x5@92.5/8.5,2x5@87.5/7
+2027-01-28|A|SD:1x3@195/8.5,2x3@175/7
+2027-01-30|A|PSQ:3x4@112.5/7;BP:4x4@87.5/7
+2027-01-31|O~2027-02-02,N|SQ:2x3@112.5/6;BP:3x3@77.5/6;SD:2x2@165/6
+2027-02-01|A|PSD:3x3@155/7
+2027-02-03|A|SQ:1x4@142.5/8.5,2x4@127.5/7;BP:1x5@95/8.5,2x5@90/7
+2027-02-04|A|SD:1x3@197.5/8.5,2x3@177.5/7
+2027-02-06|A|PSQ:3x4@115/7;BP:4x4@90/7
+2027-02-07|O~2027-02-09,N|SQ:2x3@115/6;BP:3x3@80/6;SD:2x2@167.5/6
+2027-02-08|A|PSD:3x3@157.5/7
+2027-02-10|A|SQ:1x4@145/8.5,2x4@130/7;BP:1x5@97.5/8.5,2x5@92.5/7
+2027-02-11|A|SD:1x3@200/8.5,2x3@180/7
+2027-02-13|A|PSQ:3x4@115/7;BP:4x4@92.5/7
+2027-02-14|O~2027-02-16,N|SQ:2x3@115/6;BP:3x3@82.5/6;SD:2x2@170/6
+2027-02-15|A|PSD:3x3@160/7
+2027-02-17|A|SQ:1x4@147.5/8.5,2x4@132.5/7;BP:1x5@100/8.5,2x5@95/7
+2027-02-18|A|SD:1x3@202.5/8.5,2x3@182.5/7
+2027-02-20|A|PSQ:3x4@117.5/7;BP:4x4@95/7
+2027-02-21|O~2027-02-23,N|SQ:2x3@117.5/6;BP:3x3@85/6;SD:2x2@172.5/6
+2027-02-22|A|PSD:3x3@162.5/7
+2027-02-24|H|SQ:2x4@132.5/6;BP:2x5@90/6
+2027-02-25|H|SD:2x3@182.5/6
+2027-02-27|H|PSQ:2x4@117.5/6;BP:3x4@90/6
+2027-03-01|H|PSD:2x3@162.5/6
+2027-03-03|A|SQ:1x4@150/9,2x4@135/7;BP:1x5@102.5/9,2x5@97.5/7
+2027-03-04|A|SD:1x3@205/9,2x3@185/7
+2027-03-06|A|PSQ:3x4@120/7;BP:4x4@97.5/7
+2027-03-07|O~2027-03-09,N|SQ:2x3@120/6;BP:3x3@87.5/6;SD:2x2@175/6
+2027-03-08|A|PSD:3x3@165/7
+2027-03-10|A|SQ:1x4@152.5/9,2x4@137.5/7;BP:1x5@105/9,2x5@100/7
+2027-03-11|A|SD:1x3@207.5/9,2x3@187.5/7
+2027-03-13|A|PSQ:3x4@122.5/7;BP:4x4@100/7
+2027-03-14|O~2027-03-16,N|SQ:2x3@122.5/6;BP:3x3@90/6;SD:2x2@177.5/6
+2027-03-15|A|PSD:3x3@165/7
+2027-03-17|L|SQ:4x3@145/8;BP:4x3@102.5/8
+2027-03-18|L|SD:3x3@187.5/8
+2027-03-20|L|PSQ:3x3@127.5/7;BP:4x4@97.5/7
+2027-03-21|O~2027-03-23,N|SQ:2x3@125/6;BP:3x3@87.5/6;SD:2x2@152.5/6
+2027-03-22|L|PSD:2x3@162.5/6
+2027-03-24|L|SQ:1x1@155/8,3x2@150/7.5;BP:1x1@110/8,3x2@105/7.5
+2027-03-25|L|SD:1x1@205/8,2x2@195/7.5
+2027-03-27|L|SQ:3x2@137.5/6;BP:3x3@100/7
+2027-03-28|O~2027-03-30,N|SQ:2x3@125/6;BP:3x3@87.5/6;SD:2x2@152.5/6
+2027-03-29|L||No main lifts: 1 or 2 accessories at half the sets, or rest.
+2027-03-31|L|SQ:1x1@162.5/8.5,2x2@152.5/8;BP:1x1@115/8.5,2x2@107.5/8
+2027-04-01|L|SD:1x1@212.5/8.5,1x2@200/8
+2027-04-03|L|SQ:3x2@137.5/6;BP:3x3@100/7
+2027-04-05|L||No main lifts: 1 or 2 accessories at half the sets, or rest.
+2027-04-07|L|SQ:1x1@167.5/9,1x2@150/7.5;BP:1x1@117.5/9,1x2@105/7.5
+2027-04-08|L|SD:1x1@220/9
+2027-04-10|L|SQ:2x2@137.5/6;BP:3x2@100/6
+2027-04-12|L||No main lifts: 1 or 2 accessories at half the sets, or rest.
+2027-04-14|N|SQ:1x1@160/7.5,2x2@142.5/6;BP:1x1@112.5/7.5,2x2@100/6|No accessories from here to the meet.
+2027-04-15|N|SD:1x1@207.5/7.5
+2027-04-17|N|SQ:2x2@142.5/6;BP:3x2@100/6
+2027-04-19|N|SD:1x1@212.5/7;BP:2x3@87.5/5|Deadlift opener single.
+2027-04-21|N|SQ:1x1@162.5/7;BP:1x1@112.5/7|Squat and bench openers. Nothing else.
+`;
+
+export const PLAN = RAW.trim().split('\n').map(line => {
+  const [date, flags, lifts, note] = line.split('|');
+  const f = flags.split(',');
+  const opt = f.find(x => x.startsWith('O'));
+  const acc = (f.find(x => /^[AHLN]$/.test(x)) || 'A');
+  const items = (lifts || '').split(';').filter(Boolean).map(chunk => {
+    const [key, groups] = chunk.split(':');
+    return {
+      key, name: EX[key], family: FAMILY[key],
+      groups: groups.split(',').map(g => { const m = /(\d+)x(\d+)@([\d.]+)\/([\d.]+)/.exec(g); return { sets: +m[1], reps: +m[2], kg: +m[3], rpe: +m[4] }; }),
+    };
+  });
+  return { date, optional: !!opt, alt: opt && opt.includes('~') ? opt.split('~')[1] : null, acc, items, note: note || '' };
+});
+export const MEET_PLAN_DATE = '2027-04-25';
+
+export const ACC_TEXT = { A: 'Your accessories', H: 'Half your accessory sets', L: '1 or 2 accessories, half the sets', N: 'No accessories' };
+
+export function weekIndex(date) { return Math.floor((parseDay(ymd(date)) - parseDay(PLAN_START)) / (7 * 864e5)); }
+export function phaseOf(w) {
+  if (w < 0) return 'Before the plan';
+  if (w === 0) return 'Re-entry';
+  if (w === 5 || w === 10) return 'Lighter week';
+  if (w >= 13 && w <= 16) return 'Peak';
+  if (w === 17) return 'Taper';
+  if (w === 18) return 'Meet week';
+  if (w > 18) return 'After the meet';
+  return 'Build';
+}
+export function weekDays(date) { const s = addDays(parseDay(PLAN_START), weekIndex(date) * 7); return [...Array(7)].map((_, i) => addDays(s, i)); }
+
+// Plan entry for a day: the day itself, or an optional day whose alternative date is this one.
+export function planFor(day) {
+  const d = ymd(day);
+  return PLAN.find(p => p.date === d) || PLAN.find(p => p.alt === d) || null;
+}
+export function nextPlanned(day) { const d = ymd(day); return PLAN.find(p => p.date >= d || (p.alt && p.alt >= d)) || null; }
+
+// Offsets the athlete accepted: { name: kg }, applied to working weights from a given date on.
+export function adjusted(group, name, date, offsets) {
+  let kg = group.kg;
+  for (const o of offsets || []) if (o.name === name && date >= o.from) kg += o.kg;
+  return r25(kg);
+}
+export function topSetOf(item) { const g = item.groups[0]; return g.sets === 1 && g.rpe >= 7.5 ? g : null; }

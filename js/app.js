@@ -70,11 +70,13 @@ function plateSVG(total) {
 }
 // Planned weight for a set. On a max day the single comes from your estimated max over the last 4 weeks (about 95%).
 function planW(g, it, date) {
+  if (!g.kg) return 0;
   const p = P.PLAN.find(x => x.date === date);
   if (p && p.max && g.sets === 1 && g.reps === 1) { const m = maxNow(C.MAIN[it.family]); if (m) return C.r25(m * 0.95); }
   return P.adjusted(g, it.name, date, S().offsets);
 }
-const groupsText = (it, date) => it.groups.map(g => `<span>${g.sets} × ${g.reps}</span> @ <span>${fmtKg(planW(g, it, date))}</span> RPE ${g.rpe}`).join(' · ');
+const kgText = (g, it, date) => g.kg ? fmtKg(planW(g, it, date)) : 'work up';
+const groupsText = (it, date) => it.groups.map(g => `<span>${g.sets} × ${g.reps}</span> @ <span>${kgText(g, it, date)}</span> RPE ${g.rpe}`).join(' · ');
 
 /* ---------- rest timer ---------- */
 function restSecs(ex, set) {
@@ -162,7 +164,7 @@ function vWeek(t) {
     let r = `<div class="dh"><b>${esc(C.dowShort(d.getDay()))} ${d.getDate()}</b><span class="sp"></span>${st}</div>`;
     if (p && p.items.length) {
       if (logs.length) r += `<div class="lbl2">Planned</div>`;
-      r += `<ul class="pl">${p.items.map(it => `<li><b>${esc(display(it.name))}</b><span>${it.groups.map(g => `${g.sets}×${g.reps} @ ${fmtKg(planW(g, it, p.date))} · RPE ${g.rpe}`).join(', ')}</span></li>`).join('')}</ul>`;
+      r += `<ul class="pl">${p.items.map(it => `<li><b>${esc(display(it.name))}</b><span>${it.groups.map(g => `${g.sets}×${g.reps} @ ${kgText(g, it, p.date)} · RPE ${g.rpe}`).join(', ')}</span></li>`).join('')}</ul>`;
       if (!logs.length) r += `<div class="dn"><b>${esc(P.accLine(p))}</b>${p.optional ? `. Optional${p.alt ? ', or do it ' + esc(fmtDate(parseDay(p.alt))) : ''}` : ''}${p.note ? '. ' + esc(p.note) : ''}</div>`;
     } else if (hasPlan && !logs.length) r += `<div class="dn"><b>${esc(P.accLine(p))}</b>${p.note ? '. ' + esc(p.note) : ''}</div>`;
     else if (p && p.note && !logs.length) r += `<div class="dn">${esc(p.note)}</div>`;
@@ -226,8 +228,8 @@ function newActive(name, planDate) {
 function exFromPlan(it, date) {
   const top = P.topSetOf(it); const bar = S().settings.bar;
   const work = []; for (const g of it.groups) for (let k = 0; k < g.sets; k++) work.push({ w: planW(g, it, date), r: g.reps, tRpe: g.rpe, rpe: null, done: false });
-  const warm = top ? C.warmups(work[0].w, it.family, bar) : C.warmupsLight(work[0].w, it.family, bar);
-  return { name: it.name, notes: '', planNote: it.groups.map(g => `${g.sets}×${g.reps} @ ${fmtKg(planW(g, it, date))} RPE ${g.rpe}`).join(', '), sets: [...warm.map(w => ({ ...w, done: false })), ...work] };
+  const warm = !work[0].w ? [] : top ? C.warmups(work[0].w, it.family, bar) : C.warmupsLight(work[0].w, it.family, bar);
+  return { name: it.name, notes: '', planNote: it.groups.map(g => `${g.sets}×${g.reps} @ ${kgText(g, it, date)} RPE ${g.rpe}`).join(', '), sets: [...warm.map(w => ({ ...w, done: false })), ...work] };
 }
 // Your own accessories for the day's focus: the ones you've done most in the last 10 weeks, with your last sets.
 const ACC_RPE = '9-10'; // Itay trains accessories at RPE 9-10 (15 Dec 2026).

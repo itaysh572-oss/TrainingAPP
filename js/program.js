@@ -13,7 +13,7 @@ export const PLAN_START = '2026-12-13'; // Sunday, week 0
 
 const RAW = `
 2026-12-16|A|BP:1x5@85/8,3x5@80/7|No squat today, so bench is heavier. Top set at RPE 8 to 8.5. Back-offs at 77.5 if 85x5 felt RPE 9 or harder, or 82.5 if it felt RPE 7.
-2026-12-17|A|SD:1x3@172.5/8,2x3@162.5/7;RP:1x3@0/9|Sumo: if 172.5x3 feels RPE 7, do a triple at 177.5. Rack pulls after sumo: pins or blocks just below the knee, sumo stance. Work up to 1 heavy triple at RPE 9 (start warm-ups from your sumo top-set weight).
+2026-12-17|A|SD:1x3@172.5/8,2x3@162.5/7;RP:1x2@170/w,1x1@190/w,1x3@200/9|Sumo: if 172.5x3 feels RPE 7, do a triple at 177.5. Rack pulls after sumo: pins or blocks just below the knee, sumo stance. Warm up 170x2 and 190x1, then 1 set of 200x3 at RPE 9. Next week: 205 if easier than RPE 9, else stay at 200.
 2026-12-19|A|BP:1x4@85/8,2x4@82.5/7.5
 2026-12-20|N|SQ:1x3@125/8,1x3@122.5/7;BP:1x3@87.5/8,1x3@85/7;SD:1x2@177.5/8,1x2@172.5/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2026-12-21|A||
@@ -114,7 +114,9 @@ export const PLAN = RAW.trim().split('\n').map(line => {
     const [key, groups] = chunk.split(':');
     return {
       key, name: EX[key], family: FAMILY[key],
-      groups: groups.split(',').map(g => { const m = /(\d+)x(\d+)@([\d.]+)\/([\d.]+)/.exec(g); return { sets: +m[1], reps: +m[2], kg: +m[3], rpe: +m[4] }; }),
+      // Groups ending in /w are fixed warm-up sets; the rest are working sets.
+      warm: groups.split(',').filter(g => g.endsWith('/w')).map(g => { const m = /(\d+)x(\d+)@([\d.]+)\/w/.exec(g); return { sets: +m[1], reps: +m[2], kg: +m[3] }; }),
+      groups: groups.split(',').filter(g => !g.endsWith('/w')).map(g => { const m = /(\d+)x(\d+)@([\d.]+)\/([\d.]+)/.exec(g); return { sets: +m[1], reps: +m[2], kg: +m[3], rpe: +m[4] }; }),
     };
   });
   return { date, max: f.includes('M'), optional: !!opt, alt: opt && opt.includes('~') ? opt.split('~')[1] : null, acc, items, note: note || '' };
@@ -190,4 +192,6 @@ export function adjusted(group, name, date, offsets) {
   return r25(kg);
 }
 // A group with 0 kg has no fixed weight: you work up to it by feel (Thursday rack pulls).
+// Fixed warm-ups as text, e.g. 'Warm-ups 170×2, 190×1 · ', or '' when the app works them out.
+export const warmText = it => it.warm && it.warm.length ? 'Warm-ups ' + it.warm.map(g => `${g.kg}×${g.reps}`).join(', ') + ' · ' : '';
 export function topSetOf(item) { const g = item.groups[0]; return g.sets === 1 && g.rpe >= 7.5 && g.kg > 0 ? g : null; }

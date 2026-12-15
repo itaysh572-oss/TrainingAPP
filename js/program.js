@@ -13,7 +13,7 @@ export const PLAN_START = '2026-12-13'; // Sunday, week 0
 
 const RAW = `
 2026-12-16|A|BP:1x5@85/8,3x5@80/7|No squat today, so bench is heavier. Top set at RPE 8 to 8.5. Back-offs at 77.5 if 85x5 felt RPE 9 or harder, or 82.5 if it felt RPE 7.
-2026-12-17|A|SD:1x3@172.5/8,2x3@162.5/7;RP:1x3@172.5/9|Rack pulls after sumo: pins or blocks just below the knee, sumo stance. 1 set of 3 at RPE 9: start at this weight and adjust by feel.
+2026-12-17|A|SD:1x3@172.5/8,2x3@162.5/7;RP:1x3@172.5/9|Sumo: if 172.5x3 feels RPE 7, do a triple at 177.5. Rack pulls after sumo: pins or blocks just below the knee, sumo stance. 1 set of 3 at RPE 9: start at this weight and adjust by feel.
 2026-12-19|A|BP:1x4@85/8,2x4@82.5/7.5
 2026-12-20|N|SQ:1x3@125/8,1x3@122.5/7;BP:1x3@87.5/8,1x3@85/7;SD:1x2@177.5/8,1x2@172.5/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2026-12-21|A||

@@ -263,10 +263,10 @@ function newActive(name, planDate) {
   const now = new Date();
   return { id: 'app-' + now.getTime(), date: C.stamp(now), started: now.getTime(), name, planDate: planDate || null, notes: '', exercises: [], rest: null };
 }
-function exFromPlan(it, date) {
+function exFromPlan(it, date, noWarm) {
   const top = P.topSetOf(it); const bar = S().settings.bar;
   const work = []; for (const g of it.groups) for (let k = 0; k < g.sets; k++) work.push({ w: planW(g, it, date), r: g.reps, tRpe: g.rpe, rpe: null, done: false });
-  const warm = it.warm && it.warm.length ? it.warm.flatMap(g => [...Array(g.sets)].map(() => ({ w: g.kg, r: g.reps, warm: true }))) : !work[0].w ? [] : top ? C.warmups(work[0].w, it.family, bar) : C.warmupsLight(work[0].w, it.family, bar);
+  const warm = noWarm ? [] : it.warm && it.warm.length ? it.warm.flatMap(g => [...Array(g.sets)].map(() => ({ w: g.kg, r: g.reps, warm: true }))) : !work[0].w ? [] : top ? C.warmups(work[0].w, it.family, bar) : C.warmupsLight(work[0].w, it.family, bar);
   return { name: it.name, notes: '', planNote: P.warmText(it) + it.groups.map(g => `${g.sets}×${g.reps} @ ${kgText(g, it, date)} RPE ${g.rpe}`).join(', '), sets: [...warm.map(w => ({ ...w, done: false })), ...work] };
 }
 // Your own accessories for the day's focus: the ones you've done most in the last 10 weeks, with your last sets.
@@ -683,7 +683,7 @@ const A = {
     const p = P.PLAN.find(x => x.date === t.dataset.date); if (!p) return;
     const a = newActive(p.items.length ? p.items.map(i => display(i.name)).join(' + ') : 'Accessories', p.date); a.acc = p.acc;
     a.planNote = `${P.accLine(p)}.${p.note ? ' ' + p.note : ''}`;
-    a.exercises = [...p.items.map(it => exFromPlan(it, p.date)), ...accessoriesFor(p)]; startWorkout(a);
+    a.exercises = [...p.items.map((it, i) => exFromPlan(it, p.date, p.items.slice(0, i).some(x => x.family === it.family))), ...accessoriesFor(p)]; startWorkout(a);
   },
   startEmpty: () => startWorkout(newActive('Workout')),
   finish: () => { const a = S().active; const open = a.exercises.reduce((t, e) => t + e.sets.filter(s => !s.done).length, 0); if (open) confirmSheet('Finish workout?', `${open} set${open > 1 ? 's are' : ' is'} not ticked and won't be saved.`, 'Finish', finishWorkout, false); else finishWorkout(); },

@@ -6,34 +6,34 @@ import { parseDay, addDays, ymd, r25 } from './core.js';
 
 export const EX = {
   SQ: 'Squat (Barbell)', PSQ: 'Paused Squat (Barbell)', BP: 'Bench Press (Barbell)',
-  SD: 'Deadlift (Barbell)', PSD: 'Paused Deadlift (Barbell)', RP: 'Rack Pull (Barbell)',
+  SD: 'Deadlift (Barbell)', PSD: 'Paused Deadlift (Barbell)',
 };
-const FAMILY = { SQ: 'squat', PSQ: 'squat', BP: 'bench', SD: 'dead', PSD: 'dead', RP: 'dead' };
+const FAMILY = { SQ: 'squat', PSQ: 'squat', BP: 'bench', SD: 'dead', PSD: 'dead' };
 export const PLAN_START = '2026-12-13'; // Sunday, week 0
 
 const RAW = `
 2026-12-16|A|BP:1x5@85/8,3x5@80/7|No squat today, so bench is heavier. Top set at RPE 8 to 8.5. Back-offs at 77.5 if 85x5 felt RPE 9 or harder, or 82.5 if it felt RPE 7.
-2026-12-17|A|SD:1x3@172.5/8,2x3@162.5/7;RP:1x2@170/w,1x1@190/w,1x3@200/9|Sumo: if 172.5x3 feels RPE 7, do a triple at 177.5. Rack pulls after sumo: pins or blocks just below the knee, sumo stance. Warm up 170x2 and 190x1, then 1 set of 200x3 at RPE 9. Next week: 205 if easier than RPE 9, else stay at 200.
+2026-12-17|A|SD:1x3@172.5/8,2x3@162.5/7;PSD:1x3@160/9|Sumo: if 172.5x3 feels RPE 7, do a triple at 177.5. Then paused sumo deadlift: 2-second pause just below the knee, 1 set of 3 at RPE 9. Start around 160 and adjust by feel.
 2026-12-19|A|BP:1x4@85/8,2x4@82.5/7.5
 2026-12-20|N|SQ:1x3@125/8,1x3@122.5/7;BP:1x3@87.5/8,1x3@85/7;SD:1x2@177.5/8,1x2@172.5/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2026-12-21|A||
 2026-12-23|A|SQ:1x4@130/8,2x4@117.5/7;BP:1x5@82.5/8,2x5@77.5/7|Bench top set can be 87.5 if Wed 16 Dec's 82.5x5 felt RPE 8 or easier.
-2026-12-24|A|SD:1x3@185/8,2x3@167.5/7;RP:1x3@0/9|Rack pulls after sumo: pins or blocks just below the knee, sumo stance. Work up to 1 heavy triple at RPE 9 (start warm-ups from your sumo top-set weight).
+2026-12-24|A|SD:1x3@185/8,2x3@167.5/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2026-12-26|A|BP:1x4@85/8,2x4@82.5/7.5
 2026-12-27|N|SQ:1x3@132.5/8,1x3@130/7;BP:1x3@87.5/8,1x3@85/7;SD:1x2@190/8,1x2@185/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2026-12-28|A||
 2026-12-30|A|SQ:1x4@132.5/8,2x4@120/7;BP:1x5@85/8,2x5@80/7
-2026-12-31|A|SD:1x3@187.5/8,2x3@170/7;RP:1x3@0/9|Rack pulls after sumo: pins or blocks just below the knee, sumo stance. Work up to 1 heavy triple at RPE 9 (start warm-ups from your sumo top-set weight).
+2026-12-31|A|SD:1x3@187.5/8,2x3@170/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-01-02|A|BP:1x4@87.5/8,2x4@85/7.5
 2027-01-03|N|SQ:1x3@137.5/8,1x3@132.5/7;BP:1x3@90/8,1x3@87.5/7;SD:1x2@192.5/8,1x2@187.5/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2027-01-04|A||
 2027-01-06|A|SQ:1x4@135/8,2x4@122.5/7;BP:1x5@87.5/8,2x5@82.5/7
-2027-01-07|A|SD:1x3@190/8,2x3@170/7;RP:1x3@0/9|Rack pulls after sumo: pins or blocks just below the knee, sumo stance. Work up to 1 heavy triple at RPE 9 (start warm-ups from your sumo top-set weight).
+2027-01-07|A|SD:1x3@190/8,2x3@170/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-01-09|A|BP:1x4@90/8,1x4@87.5/7.5|Max day tomorrow, so 2 sets.
 2027-01-10|M,N|SQ:1x1@152.5/9;BP:1x1@102.5/9;SD:1x1@200/9|Max day: work up to one heavy single on squat, bench and sumo, RPE 8.5 to 9. Stop at 9, no grinders and no back-off sets. Weights are a guide; the app updates them from your recent sets.
 2027-01-11|A||
 2027-01-13|A|SQ:1x4@137.5/8,2x4@125/7;BP:1x5@90/8,2x5@85/7
-2027-01-14|A|SD:1x3@192.5/8,2x3@172.5/7;RP:1x3@0/9|Rack pulls after sumo: pins or blocks just below the knee, sumo stance. Work up to 1 heavy triple at RPE 9 (start warm-ups from your sumo top-set weight).
+2027-01-14|A|SD:1x3@192.5/8,2x3@172.5/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-01-16|A|BP:1x4@92.5/8,2x4@90/7.5
 2027-01-17|N|SQ:1x3@142.5/8,1x3@137.5/7;BP:1x3@95/8,1x3@92.5/7;SD:1x2@197.5/8,1x2@192.5/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2027-01-18|A||
@@ -43,22 +43,22 @@ const RAW = `
 2027-01-24|N|SQ:1x3@137.5/7;BP:1x3@92.5/7;SD:1x2@192.5/7|Lighter week: one easy set each.
 2027-01-25|H||Lighter week.
 2027-01-27|A|SQ:1x4@140/8.5,2x4@125/7;BP:1x5@92.5/8.5,2x5@87.5/7
-2027-01-28|A|SD:1x3@195/8.5,2x3@175/7;RP:1x3@0/9|Rack pulls after sumo: pins or blocks just below the knee, sumo stance. Work up to 1 heavy triple at RPE 9 (start warm-ups from your sumo top-set weight).
+2027-01-28|A|SD:1x3@195/8.5,2x3@175/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-01-30|A|BP:1x4@95/8,2x4@92.5/7.5
 2027-01-31|N|SQ:1x3@142.5/8,1x3@137.5/7;BP:1x3@97.5/8,1x3@95/7;SD:1x2@197.5/8,1x2@192.5/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2027-02-01|A||
 2027-02-03|A|SQ:1x4@142.5/8.5,2x4@127.5/7;BP:1x5@95/8.5,2x5@90/7
-2027-02-04|A|SD:1x3@197.5/8.5,2x3@177.5/7;RP:1x3@0/9|Rack pulls after sumo: pins or blocks just below the knee, sumo stance. Work up to 1 heavy triple at RPE 9 (start warm-ups from your sumo top-set weight).
+2027-02-04|A|SD:1x3@197.5/8.5,2x3@177.5/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-02-06|A|BP:1x4@97.5/8,2x4@95/7.5
 2027-02-07|N|SQ:1x3@145/8,1x3@140/7;BP:1x3@100/8,1x3@97.5/7;SD:1x2@200/8,1x2@195/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2027-02-08|A||
 2027-02-10|A|SQ:1x4@145/8.5,2x4@130/7;BP:1x5@97.5/8.5,2x5@92.5/7
-2027-02-11|A|SD:1x3@200/8.5,2x3@180/7;RP:1x3@0/9|Rack pulls after sumo: pins or blocks just below the knee, sumo stance. Work up to 1 heavy triple at RPE 9 (start warm-ups from your sumo top-set weight).
+2027-02-11|A|SD:1x3@200/8.5,2x3@180/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-02-13|A|BP:1x4@100/8,1x4@97.5/7.5|Max day tomorrow, so 2 sets.
 2027-02-14|M,N|SQ:1x1@160/9;BP:1x1@110/9;SD:1x1@207.5/9|Max day: work up to one heavy single on squat, bench and sumo, RPE 8.5 to 9. Stop at 9, no grinders and no back-off sets. Weights are a guide; the app updates them from your recent sets.
 2027-02-15|A||
 2027-02-17|A|SQ:1x4@147.5/8.5,2x4@132.5/7;BP:1x5@100/8.5,2x5@95/7
-2027-02-18|A|SD:1x3@202.5/8.5,2x3@182.5/7;RP:1x3@0/9|Rack pulls after sumo: pins or blocks just below the knee, sumo stance. Work up to 1 heavy triple at RPE 9 (start warm-ups from your sumo top-set weight).
+2027-02-18|A|SD:1x3@202.5/8.5,2x3@182.5/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-02-20|A|BP:1x4@102.5/8,2x4@100/7.5
 2027-02-21|N|SQ:1x3@150/8,1x3@145/7;BP:1x3@105/8,1x3@102.5/7;SD:1x2@205/8,1x2@200/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2027-02-22|A||
@@ -68,12 +68,12 @@ const RAW = `
 2027-02-28|N|SQ:1x3@145/7;BP:1x3@102.5/7;SD:1x2@200/7|Lighter week: one easy set each.
 2027-03-01|H||Lighter week.
 2027-03-03|A|SQ:1x4@150/9,2x4@135/7;BP:1x5@102.5/9,2x5@97.5/7
-2027-03-04|A|SD:1x3@205/9,2x3@185/7;RP:1x3@0/9|Rack pulls after sumo: pins or blocks just below the knee, sumo stance. Work up to 1 heavy triple at RPE 9 (start warm-ups from your sumo top-set weight).
+2027-03-04|A|SD:1x3@205/9,2x3@185/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-03-06|A|BP:1x4@102.5/8,1x4@100/7.5|Max day tomorrow, so 2 sets.
 2027-03-07|M,N|SQ:1x1@165/9;BP:1x1@115/9;SD:1x1@212.5/9|Max day: work up to one heavy single on squat, bench and sumo, RPE 8.5 to 9. Stop at 9, no grinders and no back-off sets. Weights are a guide; the app updates them from your recent sets.
 2027-03-08|A||
 2027-03-10|A|SQ:1x4@152.5/9,2x4@137.5/7;BP:1x5@105/9,2x5@100/7
-2027-03-11|A|SD:1x3@207.5/9,2x3@187.5/7;RP:1x3@0/9|Rack pulls after sumo: pins or blocks just below the knee, sumo stance. Work up to 1 heavy triple at RPE 9 (start warm-ups from your sumo top-set weight).
+2027-03-11|A|SD:1x3@207.5/9,2x3@187.5/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-03-13|A|BP:1x4@105/8,2x4@102.5/7.5
 2027-03-14|N|SQ:2x2@142.5/7;SD:1x2@180/7|Light practice: smooth reps, nothing hard. Bench was yesterday.
 2027-03-15|L||Or rest if you feel tired.
@@ -191,7 +191,7 @@ export function adjusted(group, name, date, offsets) {
   for (const o of offsets || []) if (o.name === name && date >= o.from) kg += o.kg;
   return r25(kg);
 }
-// A group with 0 kg has no fixed weight: you work up to it by feel (Thursday rack pulls).
+// A group with 0 kg has no fixed weight: you work up to it by feel (Thursday paused sumo deadlifts).
 // Fixed warm-ups as text, e.g. 'Warm-ups 170×2, 190×1 · ', or '' when the app works them out.
 export const warmText = it => it.warm && it.warm.length ? 'Warm-ups ' + it.warm.map(g => `${g.kg}×${g.reps}`).join(', ') + ' · ' : '';
 export function topSetOf(item) { const g = item.groups[0]; return g.sets === 1 && g.rpe >= 7.5 && g.kg > 0 ? g : null; }

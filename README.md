@@ -16,6 +16,6 @@ Back up from Settings every week or two.
 With every change:
 1. Change `VERSION` in `sw.js` (for example `lifts-v18`).
 2. Set `APP_VERSION` in `js/version.js` to the same value.
-3. Add an entry at the top of `changelog.json` with that version, the date and plain-language lines about what changed. What's new shows only the entries the last update brought, so if a version never reached the phone, fold its lines into the new entry.
+3. Add an entry at the top of `changelog.json` with that version, the date and plain-language lines about what changed. Keep each entry to that release's changes: What's new shows only the entries newer than the version the phone had before the update.
 
 In the app, tap **Check for updates** at the top of any tab. It installs the new version, reloads, and the changes show under **What's new**. Your logged workouts stay on the phone through updates.

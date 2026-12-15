@@ -103,9 +103,16 @@ setInterval(tick, 1000);
 /* ---------- updates ---------- */
 // Top of every tab: a Check for updates button and a folded What's new list read from changelog.json.
 function updBar() {
-  const log = ui.log || [];
+  const log = shownLog();
   const busy = ui.upd === 'checking';
-  return `<div class="upd"><button class="btn sm full" data-act="checkUpd"${busy ? ' disabled' : ''}>${busy ? 'Checking for updates…' : 'Check for updates'}</button>${log.length ? `<details class="wn"${ui.wnOpen ? ' open' : ''}><summary>What's new</summary>${log.slice(0, 6).map(e => `<div class="wnv"><div class="small mute">${esc(fmtDate(parseDay(e.date)))}${e.version === APP_VERSION ? ' · this version' : ''}</div><ul>${e.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</details>` : ''}</div>`;
+  return `<div class="upd"><button class="btn sm full" data-act="checkUpd"${busy ? ' disabled' : ''}>${busy ? 'Checking for updates…' : 'Check for updates'}</button>${log.length ? `<details class="wn"${ui.wnOpen ? ' open' : ''}><summary>What's new</summary>${log.map(e => `<div class="wnv"><div class="small mute">${esc(fmtDate(parseDay(e.date)))}${e.version === APP_VERSION ? ' · this version' : ''}</div><ul>${e.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</details>` : ''}</div>`;
+}
+// What's new shows only what the last update brought: entries newer than the version you had before
+// tapping Check for updates (kept in localStorage), or just this version's entry. Older entries stay in changelog.json.
+function shownLog() {
+  const log = ui.log || [], i = log.findIndex(e => e.version === APP_VERSION); if (i < 0) return [];
+  const from = localStorage.getItem('lifts.wnFrom'), j = from ? log.findIndex(e => e.version === from) : -1;
+  return j > i ? log.slice(i, j) : [log[i]];
 }
 async function loadLog(fresh) {
   const r = await fetch('changelog.json', fresh ? { cache: 'no-store' } : {});
@@ -129,10 +136,10 @@ async function checkForUpdates() {
     saveNow();
     // The newer version may already be downloaded in the background; then a reload is all it takes.
     const ready = 'caches' in window && (await caches.keys()).includes(latest);
-    if (!reg || ready) { sessionStorage.setItem('lifts.updatedFrom', APP_VERSION); location.reload(); return; }
+    if (!reg || ready) { sessionStorage.setItem('lifts.updatedFrom', APP_VERSION); localStorage.setItem('lifts.wnFrom', APP_VERSION); location.reload(); return; }
     const changed = nextController(20000);
     await reg.update();
-    if (await changed) { saveNow(); sessionStorage.setItem('lifts.updatedFrom', APP_VERSION); location.reload(); return; }
+    if (await changed) { saveNow(); sessionStorage.setItem('lifts.updatedFrom', APP_VERSION); localStorage.setItem('lifts.wnFrom', APP_VERSION); location.reload(); return; }
     ui.upd = null; render(); toast('The update isn’t ready yet. Try again in a few minutes.', { ms: 6000 });
   } catch (e) { console.error(e); ui.upd = null; render(); toast('Couldn’t check for updates. Check your connection and try again.', { ms: 6000 }); }
 }

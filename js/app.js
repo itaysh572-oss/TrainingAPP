@@ -230,6 +230,7 @@ function exFromPlan(it, date) {
   return { name: it.name, notes: '', planNote: it.groups.map(g => `${g.sets}×${g.reps} @ ${fmtKg(planW(g, it, date))} RPE ${g.rpe}`).join(', '), sets: [...warm.map(w => ({ ...w, done: false })), ...work] };
 }
 // Your own accessories for the day's focus: the ones you've done most in the last 10 weeks, with your last sets.
+const ACC_RPE = '9-10'; // Itay trains accessories at RPE 9-10 (15 Dec 2026).
 const ACC_PER = { legs: 3, abs: 1, chest: 2, shoulders: 2, arms: 3, back: 2 };
 function usualAccessories(group) {
   const since = ymd(addDays(today(), -70)), count = new Map();
@@ -248,8 +249,8 @@ function legMondayAccessories(p) {
     if (!sets.length) sets = [...Array(slot.sets || 1)].map(() => ({ w: 0, r: 0, rpe: null, done: false }));
     if (slot.sets) { while (sets.length < slot.sets) sets.push({ ...sets[sets.length - 1] }); sets = sets.slice(0, slot.sets); }
     if (p.acc === 'H' || p.acc === 'L') sets = sets.slice(0, Math.max(1, Math.ceil(sets.length / 2)));
-    if (slot.rpe) sets = sets.map(x => ({ ...x, tRpe: slot.rpe }));
-    out.push({ name, notes: '', planNote: `Accessory · ${slot.sets ? (slot.sets > 1 ? '1-2 sets' : '1 set') : 'abs'}${slot.rpe ? ' · RPE ' + slot.rpe : ''}`, sets });
+    sets = sets.map(x => ({ ...x, tRpe: ACC_RPE }));
+    out.push({ name, notes: '', planNote: `Accessory · ${slot.sets ? (slot.sets > 1 ? '1-2 sets' : '1 set') : 'abs'} · RPE ${ACC_RPE}`, sets });
   }
   return p.acc === 'L' ? out.slice(0, 2) : out;
 }
@@ -263,7 +264,8 @@ function accessoriesFor(p) {
       const prev = prevFor(name); let sets = prev ? prev.sets.filter(x => !x.warm).map(x => ({ w: x.w, r: x.r, rpe: null, done: false })) : [{ w: 0, r: 0, done: false }];
       if (!sets.length) sets = [{ w: 0, r: 0, done: false }];
       if (p.acc === 'H' || p.acc === 'L') sets = sets.slice(0, Math.max(1, Math.ceil(sets.length / 2)));
-      out.push({ name, notes: '', planNote: `Accessory · ${g}`, sets });
+      sets = sets.map(x => ({ ...x, tRpe: ACC_RPE }));
+      out.push({ name, notes: '', planNote: `Accessory · ${g} · RPE ${ACC_RPE}`, sets });
     }
   }
   return p.acc === 'L' ? out.slice(0, 2) : out;

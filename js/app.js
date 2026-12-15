@@ -10,6 +10,7 @@ const today = () => new Date();
 let ui = { tab: sessionStorage.getItem('tab') || 'today', wk: 0, lift: 'squat', other: '', range: 180, q: '', histN: 60 };
 // Store a reference that survives replace(): always read state through S().
 import * as store from './store.js';
+import { APP_VERSION } from './version.js';
 const S = () => store.state;
 
 /* ---------- feedback: haptics and sound ---------- */
@@ -99,11 +100,48 @@ function tick() {
 setInterval(tick, 1000);
 
 /* ---------- views ---------- */
+/* ---------- updates ---------- */
+// Top of every tab: a Check for updates button and a folded What's new list read from changelog.json.
+function updBar() {
+  const log = ui.log || [];
+  const busy = ui.upd === 'checking';
+  return `<div class="upd"><button class="btn sm full" data-act="checkUpd"${busy ? ' disabled' : ''}>${busy ? 'Checking for updates…' : 'Check for updates'}</button>${log.length ? `<details class="wn"${ui.wnOpen ? ' open' : ''}><summary>What's new</summary>${log.slice(0, 6).map(e => `<div class="wnv"><div class="small mute">${esc(fmtDate(parseDay(e.date)))}${e.version === APP_VERSION ? ' · this version' : ''}</div><ul>${e.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</details>` : ''}</div>`;
+}
+async function loadLog(fresh) {
+  const r = await fetch('changelog.json', fresh ? { cache: 'no-store' } : {});
+  if (!r.ok) throw new Error('changelog ' + r.status);
+  const log = await r.json(); ui.log = log; return log;
+}
+// Wait for a newer service worker to take over the page, up to ms.
+function nextController(ms) {
+  return new Promise(res => {
+    const done = ok => { clearTimeout(t); navigator.serviceWorker.removeEventListener('controllerchange', on); res(ok); };
+    const on = () => done(true); const t = setTimeout(() => done(false), ms);
+    navigator.serviceWorker.addEventListener('controllerchange', on);
+  });
+}
+async function checkForUpdates() {
+  ui.upd = 'checking'; render();
+  try {
+    const log = await loadLog(true); const latest = log[0]?.version;
+    if (!latest || latest === APP_VERSION) { ui.upd = null; render(); toast('You have the newest version.'); return; }
+    const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null;
+    saveNow();
+    // The newer version may already be downloaded in the background; then a reload is all it takes.
+    const ready = 'caches' in window && (await caches.keys()).includes(latest);
+    if (!reg || ready) { sessionStorage.setItem('lifts.updatedFrom', APP_VERSION); location.reload(); return; }
+    const changed = nextController(20000);
+    await reg.update();
+    if (await changed) { saveNow(); sessionStorage.setItem('lifts.updatedFrom', APP_VERSION); location.reload(); return; }
+    ui.upd = null; render(); toast('The update isn’t ready yet. Try again in a few minutes.', { ms: 6000 });
+  } catch (e) { console.error(e); ui.upd = null; render(); toast('Couldn’t check for updates. Check your connection and try again.', { ms: 6000 }); }
+}
+
 function render() {
   sessionStorage.setItem('tab', ui.tab);
   for (const b of document.querySelectorAll('#tabs button')) b.toggleAttribute('aria-current', false), b.dataset.tab === ui.tab && b.setAttribute('aria-current', 'page');
   const v = $('#view');
-  v.innerHTML = ({ today: S().active ? vWorkout : vToday, history: vHistory, max: vMax, progress: vProgress, body: vBody, meet: vMeet })[ui.tab]();
+  v.innerHTML = updBar() + ({ today: S().active ? vWorkout : vToday, history: vHistory, max: vMax, progress: vProgress, body: vBody, meet: vMeet })[ui.tab]();
   if (ui.tab === 'max') drawMax();
   if (ui.tab === 'progress') drawVol();
   if (ui.tab === 'body') drawBody();
@@ -627,6 +665,7 @@ function fromPastSheet() {
 
 /* ---------- actions ---------- */
 const A = {
+  checkUpd: () => checkForUpdates(),
   closeSheet: () => closeSheet(),
   confirmYes: () => { const f = confirmFn; confirmFn = null; closeSheet(); if (f) f(); },
   undo: () => { const l = undoLast(); if (l) { applyTheme(); render(); toast('Undone'); wake(!!S().active); } },
@@ -779,4 +818,8 @@ if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListen
 render();
 if (S().active) wake(true);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+// What's new: load the list, and after an update say so (the list stays folded until tapped).
+document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('details.wn')) ui.wnOpen = e.target.open; }, true);
+{ const from = sessionStorage.getItem('lifts.updatedFrom'); sessionStorage.removeItem('lifts.updatedFrom');
+  loadLog(false).then(() => { render(); if (from && from !== APP_VERSION) toast('Updated. Tap What’s new at the top to see what changed.', { ms: 6000 }); }).catch(() => {}); }
 window.__lifts = { state: S, A, render };

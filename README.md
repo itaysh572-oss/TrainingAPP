@@ -13,5 +13,9 @@ Your training data never goes into the repository. It stays on the phone.
 Back up from Settings every week or two.
 
 ## Updating
-Upload the new files over the old ones, and change `VERSION` in `sw.js` (for example `lifts-v2`).
-Then open the app twice: the first time it downloads the update, the second time it uses it.
+With every change:
+1. Change `VERSION` in `sw.js` (for example `lifts-v18`).
+2. Set `APP_VERSION` in `js/version.js` to the same value.
+3. Add an entry at the top of `changelog.json` with that version, the date and plain-language lines about what changed.
+
+In the app, tap **Check for updates** at the top of any tab. It installs the new version, reloads, and the changes show under **What's new**. Your logged workouts stay on the phone through updates.

@@ -257,7 +257,7 @@ function vWorkout() {
     });
     h += `<button class="addset" data-act="addSet" data-i="${i}">+ Add set</button>`;
     const fam = C.familyOf(ex.name);
-    if (fam && !ex.sets.some(s => s.warm) && ex.sets.length) h += `<div class="exmore"><button class="btn sm" data-act="addWarm" data-i="${i}">+ Warm-ups from top set</button></div>`;
+    if (fam && fam !== 'bench' && !ex.sets.some(s => s.warm) && ex.sets.length) h += `<div class="exmore"><button class="btn sm" data-act="addWarm" data-i="${i}">+ Warm-ups from top set</button></div>`;
     h += `</section>`;
   });
   h += `<div style="display:grid;gap:8px;margin-top:16px"><button class="btn full" data-act="addEx">+ Add exercise</button><button class="btn full" data-act="fromPast">+ Add exercises from a past workout</button></div>
@@ -270,10 +270,12 @@ function newActive(name, planDate) {
   const now = new Date();
   return { id: 'app-' + now.getTime(), date: C.stamp(now), started: now.getTime(), name, planDate: planDate || null, notes: '', exercises: [], rest: null };
 }
+// Itay's warm-ups (15 Dec 2026): none for bench, only the last 2 for squat and deadlift.
+const keepWarm = (list, family) => family === 'bench' ? [] : list.slice(-2);
 function exFromPlan(it, date, noWarm) {
   const top = P.topSetOf(it); const bar = S().settings.bar;
   const work = []; for (const g of it.groups) for (let k = 0; k < g.sets; k++) work.push({ w: planW(g, it, date), r: g.reps, tRpe: g.rpe, rpe: null, done: false });
-  const warm = noWarm ? [] : it.warm && it.warm.length ? it.warm.flatMap(g => [...Array(g.sets)].map(() => ({ w: g.kg, r: g.reps, warm: true }))) : !work[0].w ? [] : top ? C.warmups(work[0].w, it.family, bar) : C.warmupsLight(work[0].w, it.family, bar);
+  const warm = noWarm ? [] : it.warm && it.warm.length ? it.warm.flatMap(g => [...Array(g.sets)].map(() => ({ w: g.kg, r: g.reps, warm: true }))) : !work[0].w ? [] : keepWarm(top ? C.warmups(work[0].w, it.family, bar) : C.warmupsLight(work[0].w, it.family, bar), it.family);
   return { name: it.name, notes: '', planNote: P.warmText(it) + it.groups.map(g => `${g.sets}×${g.reps} @ ${kgText(g, it, date)} RPE ${g.rpe}`).join(', '), sets: [...warm.map(w => ({ ...w, done: false })), ...work] };
 }
 // Your own accessories for the day's focus: the ones you've done most in the last 10 weeks, with your last sets.
@@ -699,7 +701,7 @@ const A = {
   done: t => completeSet(+t.dataset.i, +t.dataset.j),
   usePrev: t => { const i = +t.dataset.i, j = +t.dataset.j; const ex = S().active.exercises[i], st = ex.sets[j]; const prev = prevFor(ex.name); if (!prev) return; const list = prev.sets.filter(s => !!s.warm === !!st.warm); const k = ex.sets.slice(0, j).filter(s => !!s.warm === !!st.warm).length; const p = list[k]; if (!p) return; checkpoint('prev'); st.w = p.w; st.r = p.r; save(); render(); },
   addSet: t => { const ex = S().active.exercises[+t.dataset.i]; const last = ex.sets[ex.sets.length - 1] || { w: 0, r: 0 }; checkpoint('add set'); ex.sets.push({ w: last.w, r: last.r, tRpe: last.tRpe || null, rpe: null, warm: false, done: false }); save(); render(); },
-  addWarm: t => { const ex = S().active.exercises[+t.dataset.i]; const top = Math.max(...ex.sets.map(s => s.w || 0)); checkpoint('warm-ups'); ex.sets.unshift(...C.warmups(top, C.familyOf(ex.name), S().settings.bar).map(w => ({ ...w, done: false }))); save(); render(); },
+  addWarm: t => { const ex = S().active.exercises[+t.dataset.i]; const top = Math.max(...ex.sets.map(s => s.w || 0)); checkpoint('warm-ups'); ex.sets.unshift(...keepWarm(C.warmups(top, C.familyOf(ex.name), S().settings.bar), C.familyOf(ex.name)).map(w => ({ ...w, done: false }))); save(); render(); },
   exmenu: t => {
     const i = +t.dataset.i, ex = S().active.exercises[i], cur = S().settings.rest[ex.name];
     const def = C.familyOf(ex.name) ? S().settings.restMain : S().settings.restOther;

@@ -1,5 +1,13 @@
 [
   {
+    "version": "lifts-v24",
+    "date": "2026-12-15",
+    "lines": [
+      "Bench press has no warm-up sets when you start a workout.",
+      "Squat and deadlift (sumo and paused sumo) keep only the last 2 warm-up sets."
+    ]
+  },
+  {
     "version": "lifts-v23",
     "date": "2026-12-15",
     "lines": [

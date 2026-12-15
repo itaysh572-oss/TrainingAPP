@@ -130,10 +130,21 @@ export function accFocus(p) {
   const day = parseDay(p.date).getDay();
   return ACC_FOCUS[day] || ACC_FOCUS[p.items.some(i => i.family === 'dead') ? 4 : p.items.some(i => i.family === 'bench') ? 3 : 1];
 }
+// Monday leg day, as Itay set it on 15 Dec 2026 (no RDLs). Each slot uses your most-done exercise that matches, else the default name.
+export const MON_LEGS = [
+  { find: /hip thrust/, name: 'Hip Thrust (Barbell)', sets: 2 },
+  { find: /leg extension/, name: 'Leg Extension (Machine)', sets: 2, rpe: 7 },
+  { find: /leg curl/, name: 'Seated Leg Curl (Machine)', sets: 2, rpe: 7 },
+  { find: /adductor/, name: 'Hip Adductor (Machine)', sets: 1 },
+  { find: /back extension/, name: 'Back Extension', sets: 1 },
+  { find: /crunch|\bab\b|abs|plank|leg raise|sit.?up|knee raise/, name: 'Cable Crunch', sets: null },
+];
+const MON_TEXT = 'hip thrust 1-2 sets, leg extension and leg curl 1-2 sets each at RPE 7, adductors 1, back extension 1, abs';
+export const isLegMonday = p => !!p && p.acc !== 'N' && !p.items.length && parseDay(p.date).getDay() === 1;
 // One line for a planned day, e.g. "Accessories: legs, abs" or "Accessories, half the sets: back, arms, shoulders".
 export function accLine(p) {
   if (!p || p.acc === 'N') return 'No accessories';
-  const f = accFocus(p).join(', ');
+  const f = isLegMonday(p) ? MON_TEXT : accFocus(p).join(', ');
   if (parseDay(p.date).getDay() === 6) return p.acc === 'H' ? 'Accessories, half the sets: upper body without chest' : p.acc === 'L' ? '1 or 2 accessories, half the sets: upper body without chest' : 'Accessories: upper body without chest';
   if (!p.items.length) return p.acc === 'H' ? `Accessories only, half the sets: ${f}` : p.acc === 'L' ? `Accessories only, 1 or 2, half the sets: ${f}` : `Accessories only: ${f}`;
   return p.acc === 'H' ? `Accessories, half the sets: ${f}` : p.acc === 'L' ? `1 or 2 accessories, half the sets: ${f}` : `Accessories: ${f}`;

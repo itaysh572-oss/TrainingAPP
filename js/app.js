@@ -236,7 +236,25 @@ function usualAccessories(group) {
   for (const s of S().sessions) if (s.date >= since) for (const e of s.exercises) if (P.groupOf(e.name) === group && C.workingSets(e).length) count.set(e.name, (count.get(e.name) || 0) + 1);
   return [...count.entries()].sort((x, y) => y[1] - x[1]).map(e => e[0]);
 }
+function legMondayAccessories(p) {
+  const since = ymd(addDays(today(), -70)), count = new Map();
+  for (const s of S().sessions) if (s.date >= since) for (const e of s.exercises) if (C.workingSets(e).length) count.set(e.name, (count.get(e.name) || 0) + 1);
+  const ranked = [...count.entries()].sort((x, y) => y[1] - x[1]).map(e => e[0]);
+  const out = [];
+  for (const slot of P.MON_LEGS) {
+    const name = ranked.find(n => slot.find.test(n.toLowerCase()) && !/abductor/.test(n.toLowerCase())) || slot.name;
+    const prev = prevFor(name);
+    let sets = prev ? prev.sets.filter(x => !x.warm).map(x => ({ w: x.w, r: x.r, rpe: null, done: false })) : [];
+    if (!sets.length) sets = [...Array(slot.sets || 1)].map(() => ({ w: 0, r: 0, rpe: null, done: false }));
+    if (slot.sets) { while (sets.length < slot.sets) sets.push({ ...sets[sets.length - 1] }); sets = sets.slice(0, slot.sets); }
+    if (p.acc === 'H' || p.acc === 'L') sets = sets.slice(0, Math.max(1, Math.ceil(sets.length / 2)));
+    if (slot.rpe) sets = sets.map(x => ({ ...x, tRpe: slot.rpe }));
+    out.push({ name, notes: '', planNote: `Accessory · ${slot.sets ? (slot.sets > 1 ? '1-2 sets' : '1 set') : 'abs'}${slot.rpe ? ' · RPE ' + slot.rpe : ''}`, sets });
+  }
+  return p.acc === 'L' ? out.slice(0, 2) : out;
+}
 function accessoriesFor(p) {
+  if (P.isLegMonday(p)) return legMondayAccessories(p);
   const focus = P.accFocus(p); if (!focus.length) return [];
   const out = [], used = new Set();
   for (const g of focus) {

@@ -144,28 +144,10 @@ export const MON_LEGS = [
 ];
 const MON_TEXT = 'hip thrust 1-2 sets, back extension 2×7-8 at 95 kg (RPE 8), leg curl and leg extension 1-2 sets each, adductors 1, abs';
 // blank: sets come with reps filled in (your last reps, else this number) and the weight left empty for you to type.
-// One-off accessory days after the main lifts (Itay, 16 Dec 2026, upper/lower this week): upper after bench on Wed 16 Dec, legs after deadlifts on Thu 17 Dec.
+// One-off accessory days (Itay, 16 Dec 2026, upper/lower this week): just 'upper' or 'lower', no exercises listed.
 const LEG_DAYS = {
-  '2026-12-16': {
-    text: 'upper body: cable flyes 2×10, lateral raises 2×12, dip machine 2×10, lat pulldown 2×10',
-    slots: [
-      { find: /fly|crossover/, name: 'Cable Fly', sets: 2, blank: 10, fixReps: 10 },
-      { find: /lateral raise/, name: 'Lateral Raise (Dumbbell)', sets: 2, blank: 12, fixReps: 12 },
-      { find: /dip/, name: 'Dip Machine', sets: 2, blank: 10, fixReps: 10 },
-      { find: /lat pulldown|pulldown/, name: 'Lat Pulldown (Cable)', sets: 2, blank: 10, fixReps: 10 },
-    ],
-  },
-  '2026-12-17': {
-    text: 'hip thrust 1-2 sets, leg curl and leg extension 1-2 sets each, adductors 1, abs. Back extension optional: skip, or 1 light set around 80 kg',
-    slots: [
-      { find: /hip thrust/, name: 'Hip Thrust (Barbell)', sets: 2, blank: 10 },
-      { find: /leg curl/, name: 'Seated Leg Curl (Machine)', sets: 2, blank: 10 },
-      { find: /leg extension/, name: 'Leg Extension (Machine)', sets: 2, blank: 10 },
-      { find: /adductor/, name: 'Hip Adductor (Machine)', sets: 1, blank: 10 },
-      { find: /crunch|\bab\b|abs|plank|leg raise|sit.?up|knee raise/, name: 'Cable Crunch', sets: 2, blank: 7, fixReps: 7, repNote: 'under 8 reps' },
-      { find: /back extension/, name: 'Back Extension', sets: 1, light: 80, blank: 10, note: 'Optional: skip, or 1 light set around 80 kg' },
-    ],
-  },
+  '2026-12-16': { text: 'upper', slots: [] },
+  '2026-12-17': { text: 'lower', slots: [] },
 };
 export const isLegMonday = p => !!p && p.acc !== 'N' && !p.items.length && parseDay(p.date).getDay() === 1;
 // The leg accessory slots for a day: a one-off leg day, Monday leg day, or null.

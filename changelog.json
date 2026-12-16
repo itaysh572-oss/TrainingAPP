@@ -1,24 +1,16 @@
 [
   {
-    "version": "lifts-v28",
+    "version": "lifts-v29",
     "date": "2026-12-16",
     "lines": [
-      "Today, Wed 16 Dec: upper-body accessories after your bench: cable flyes 2x10, lateral raises 2x12, dip machine 2x10, lat pulldown 2x10. Sets and reps are filled in, so you only type the weight."
+      "Today, Wed 16 Dec, accessories just say \"upper\", and Thu 17 Dec says \"lower\". No accessory exercises are listed on those days."
     ]
   },
   {
     "version": "lifts-v27",
     "date": "2026-12-16",
     "lines": [
-      "Abs on Thu 17 Dec and every Monday start at 7 reps, with the note \"under 8 reps\"."
-    ]
-  },
-  {
-    "version": "lifts-v26",
-    "date": "2026-12-16",
-    "lines": [
-      "Thu 17 Dec: leg accessories after your deadlifts: hip thrusts 2 sets, leg curls 2, leg extensions 2, adductors 1, abs 2. Sets and reps are filled in, so you only type the weight.",
-      "Thu 17 Dec: back extension is optional. Skip it, or do 1 light set around 80 kg."
+      "Abs on Mondays start at 7 reps, with the note \"under 8 reps\"."
     ]
   },
   {

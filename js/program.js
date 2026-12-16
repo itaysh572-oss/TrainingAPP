@@ -140,7 +140,7 @@ export const MON_LEGS = [
   { find: /leg curl/, name: 'Seated Leg Curl (Machine)', sets: 2 },
   { find: /leg extension/, name: 'Leg Extension (Machine)', sets: 2 },
   { find: /adductor/, name: 'Hip Adductor (Machine)', sets: 1 },
-  { find: /crunch|\bab\b|abs|plank|leg raise|sit.?up|knee raise/, name: 'Cable Crunch', sets: null },
+  { find: /crunch|\bab\b|abs|plank|leg raise|sit.?up|knee raise/, name: 'Cable Crunch', sets: null, fixReps: 7, repNote: 'under 8 reps' },
 ];
 const MON_TEXT = 'hip thrust 1-2 sets, back extension 2×7-8 at 95 kg (RPE 8), leg curl and leg extension 1-2 sets each, adductors 1, abs';
 // blank: sets come with reps filled in (your last reps, else this number) and the weight left empty for you to type.
@@ -153,7 +153,7 @@ const LEG_DAYS = {
       { find: /leg curl/, name: 'Seated Leg Curl (Machine)', sets: 2, blank: 10 },
       { find: /leg extension/, name: 'Leg Extension (Machine)', sets: 2, blank: 10 },
       { find: /adductor/, name: 'Hip Adductor (Machine)', sets: 1, blank: 10 },
-      { find: /crunch|\bab\b|abs|plank|leg raise|sit.?up|knee raise/, name: 'Cable Crunch', sets: 2, blank: 12 },
+      { find: /crunch|\bab\b|abs|plank|leg raise|sit.?up|knee raise/, name: 'Cable Crunch', sets: 2, blank: 7, fixReps: 7, repNote: 'under 8 reps' },
       { find: /back extension/, name: 'Back Extension', sets: 1, light: 80, blank: 10, note: 'Optional: skip, or 1 light set around 80 kg' },
     ],
   },

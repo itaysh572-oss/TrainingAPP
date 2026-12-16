@@ -299,9 +299,9 @@ function legMondayAccessories(p, slots = P.MON_LEGS) {
     if (slot.sets) { while (sets.length < slot.sets) sets.push({ ...sets[sets.length - 1] }); sets = sets.slice(0, slot.sets); }
     if (p.acc === 'H' || p.acc === 'L') sets = sets.slice(0, Math.max(1, Math.ceil(sets.length / 2)));
     if (slot.blank) { // sets and reps filled in, weight left for you to type (light slot starts at its weight)
-      const r = (sets.find(x => x.r) || {}).r || slot.blank;
+      const r = slot.fixReps || (sets.find(x => x.r) || {}).r || slot.blank;
       sets = [...Array(slot.sets)].map(() => ({ w: slot.light || 0, r, rpe: null, done: false, tRpe: slot.light ? null : ACC_RPE }));
-      out.push({ name, notes: '', planNote: slot.light ? `Accessory · ${slot.note}` : `Accessory · ${slot.sets} ${slot.sets > 1 ? 'sets' : 'set'} · RPE ${ACC_RPE}`, sets });
+      out.push({ name, notes: '', planNote: slot.light ? `Accessory · ${slot.note}` : `Accessory · ${slot.sets} ${slot.sets > 1 ? 'sets' : 'set'}${slot.repNote ? ' · ' + slot.repNote : ''} · RPE ${ACC_RPE}`, sets });
       continue;
     }
     if (slot.light) { // optional light set (Thu 17 Dec back extension)
@@ -315,8 +315,8 @@ function legMondayAccessories(p, slots = P.MON_LEGS) {
       out.push({ name, notes: '', planNote: `Accessory · ${slot.sets} sets of ${slot.repsText} at ${w} kg · RPE ${slot.rpe} · ${slot.note}`, sets });
       continue;
     }
-    sets = sets.map(x => ({ ...x, tRpe: ACC_RPE }));
-    out.push({ name, notes: '', planNote: `Accessory · ${slot.sets ? (slot.sets > 1 ? '1-2 sets' : '1 set') : 'abs'} · RPE ${ACC_RPE}`, sets });
+    sets = sets.map(x => ({ ...x, r: slot.fixReps || x.r, tRpe: ACC_RPE }));
+    out.push({ name, notes: '', planNote: `Accessory · ${slot.sets ? (slot.sets > 1 ? '1-2 sets' : '1 set') : 'abs'}${slot.repNote ? ' · ' + slot.repNote : ''} · RPE ${ACC_RPE}`, sets });
   }
   return p.acc === 'L' ? out.slice(0, 2) : out;
 }

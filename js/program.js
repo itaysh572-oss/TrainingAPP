@@ -144,10 +144,10 @@ export const MON_LEGS = [
 ];
 const MON_TEXT = 'hip thrust 1-2 sets, back extension 2×7-8 at 95 kg (RPE 8), leg curl and leg extension 1-2 sets each, adductors 1, abs';
 // blank: sets come with reps filled in (your last reps, else this number) and the weight left empty for you to type.
-// One-off accessory days (Itay, 16 Dec 2026, upper/lower this week): just 'upper' or 'lower', no exercises listed.
+// One-off accessory days (Itay, 16 Dec 2026, upper/lower this week): just a line like 'upper' or 'legs, with hip thrust', no exercises listed.
 const LEG_DAYS = {
   '2026-12-16': { text: 'upper', slots: [] },
-  '2026-12-17': { text: 'lower', slots: [] },
+  '2026-12-17': { text: 'legs, with hip thrust', slots: [] },
 };
 export const isLegMonday = p => !!p && p.acc !== 'N' && !p.items.length && parseDay(p.date).getDay() === 1;
 // The leg accessory slots for a day: a one-off leg day, Monday leg day, or null.

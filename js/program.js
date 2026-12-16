@@ -144,8 +144,17 @@ export const MON_LEGS = [
 ];
 const MON_TEXT = 'hip thrust 1-2 sets, back extension 2×7-8 at 95 kg (RPE 8), leg curl and leg extension 1-2 sets each, adductors 1, abs';
 // blank: sets come with reps filled in (your last reps, else this number) and the weight left empty for you to type.
-// One-off leg accessory days after the main lifts (Itay, 16 Dec 2026: legs after deadlifts on Thu 17 Dec only).
+// One-off accessory days after the main lifts (Itay, 16 Dec 2026, upper/lower this week): upper after bench on Wed 16 Dec, legs after deadlifts on Thu 17 Dec.
 const LEG_DAYS = {
+  '2026-12-16': {
+    text: 'upper body: cable flyes 2×10, lateral raises 2×12, dip machine 2×10, lat pulldown 2×10',
+    slots: [
+      { find: /fly|crossover/, name: 'Cable Fly', sets: 2, blank: 10, fixReps: 10 },
+      { find: /lateral raise/, name: 'Lateral Raise (Dumbbell)', sets: 2, blank: 12, fixReps: 12 },
+      { find: /dip/, name: 'Dip Machine', sets: 2, blank: 10, fixReps: 10 },
+      { find: /lat pulldown|pulldown/, name: 'Lat Pulldown (Cable)', sets: 2, blank: 10, fixReps: 10 },
+    ],
+  },
   '2026-12-17': {
     text: 'hip thrust 1-2 sets, leg curl and leg extension 1-2 sets each, adductors 1, abs. Back extension optional: skip, or 1 light set around 80 kg',
     slots: [

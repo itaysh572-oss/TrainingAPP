@@ -298,6 +298,12 @@ function legMondayAccessories(p) {
     if (!sets.length) sets = [...Array(slot.sets || 1)].map(() => ({ w: 0, r: 0, rpe: null, done: false }));
     if (slot.sets) { while (sets.length < slot.sets) sets.push({ ...sets[sets.length - 1] }); sets = sets.slice(0, slot.sets); }
     if (p.acc === 'H' || p.acc === 'L') sets = sets.slice(0, Math.max(1, Math.ceil(sets.length / 2)));
+    if (slot.kg) { // fixed sets (back extension): keep a heavier weight you've already moved up to
+      const w = Math.max(slot.kg, ...sets.map(x => x.w || 0));
+      sets = sets.map(() => ({ w, r: slot.reps, rpe: null, done: false, tRpe: slot.rpe }));
+      out.push({ name, notes: '', planNote: `Accessory · ${slot.sets} sets of ${slot.repsText} at ${w} kg · RPE ${slot.rpe} · ${slot.note}`, sets });
+      continue;
+    }
     sets = sets.map(x => ({ ...x, tRpe: ACC_RPE }));
     out.push({ name, notes: '', planNote: `Accessory · ${slot.sets ? (slot.sets > 1 ? '1-2 sets' : '1 set') : 'abs'} · RPE ${ACC_RPE}`, sets });
   }

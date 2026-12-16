@@ -143,11 +143,28 @@ export const MON_LEGS = [
   { find: /crunch|\bab\b|abs|plank|leg raise|sit.?up|knee raise/, name: 'Cable Crunch', sets: null },
 ];
 const MON_TEXT = 'hip thrust 1-2 sets, back extension 2×7-8 at 95 kg (RPE 8), leg curl and leg extension 1-2 sets each, adductors 1, abs';
+// blank: sets come with reps filled in (your last reps, else this number) and the weight left empty for you to type.
+// One-off leg accessory days after the main lifts (Itay, 16 Dec 2026: legs after deadlifts on Thu 17 Dec only).
+const LEG_DAYS = {
+  '2026-12-17': {
+    text: 'hip thrust 1-2 sets, leg curl and leg extension 1-2 sets each, adductors 1, abs. Back extension optional: skip, or 1 light set around 80 kg',
+    slots: [
+      { find: /hip thrust/, name: 'Hip Thrust (Barbell)', sets: 2, blank: 10 },
+      { find: /leg curl/, name: 'Seated Leg Curl (Machine)', sets: 2, blank: 10 },
+      { find: /leg extension/, name: 'Leg Extension (Machine)', sets: 2, blank: 10 },
+      { find: /adductor/, name: 'Hip Adductor (Machine)', sets: 1, blank: 10 },
+      { find: /crunch|\bab\b|abs|plank|leg raise|sit.?up|knee raise/, name: 'Cable Crunch', sets: 2, blank: 12 },
+      { find: /back extension/, name: 'Back Extension', sets: 1, light: 80, blank: 10, note: 'Optional: skip, or 1 light set around 80 kg' },
+    ],
+  },
+};
 export const isLegMonday = p => !!p && p.acc !== 'N' && !p.items.length && parseDay(p.date).getDay() === 1;
+// The leg accessory slots for a day: a one-off leg day, Monday leg day, or null.
+export const legSlots = p => !p || p.acc === 'N' ? null : LEG_DAYS[p.date] ? LEG_DAYS[p.date].slots : isLegMonday(p) ? MON_LEGS : null;
 // One line for a planned day, e.g. "Accessories: legs, abs" or "Accessories, half the sets: back, arms, shoulders".
 export function accLine(p) {
   if (!p || p.acc === 'N') return 'No accessories';
-  const f = isLegMonday(p) ? MON_TEXT : accFocus(p).join(', ');
+  const f = LEG_DAYS[p.date] ? LEG_DAYS[p.date].text : isLegMonday(p) ? MON_TEXT : accFocus(p).join(', ');
   if (parseDay(p.date).getDay() === 6) return p.acc === 'H' ? 'Accessories, half the sets: upper body without chest' : p.acc === 'L' ? '1 or 2 accessories, half the sets: upper body without chest' : 'Accessories: upper body without chest';
   if (!p.items.length) return p.acc === 'H' ? `Accessories only, half the sets: ${f}` : p.acc === 'L' ? `Accessories only, 1 or 2, half the sets: ${f}` : `Accessories only: ${f}`;
   return p.acc === 'H' ? `Accessories, half the sets: ${f}` : p.acc === 'L' ? `1 or 2 accessories, half the sets: ${f}` : `Accessories: ${f}`;

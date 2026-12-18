@@ -15,7 +15,7 @@ const RAW = `
 2026-12-16|A|BP:1x5@85/8,3x5@80/7|No squat today, so bench is heavier. Top set at RPE 8 to 8.5. Back-offs at 77.5 if 85x5 felt RPE 9 or harder, or 82.5 if it felt RPE 7.
 2026-12-17|A|SD:1x3@172.5/8,2x3@162.5/7;PSD:1x3@162.5/9|Sumo: if 172.5x3 feels RPE 7, do a triple at 177.5. Back-offs: 2x3 at 162.5 to 165 by feel, about RPE 7. If you did the 177.5 triple, do only 1 back-off at 167.5 instead. Then paused sumo deadlift: 2-second pause just below the knee, 1 set of 3 at 162.5, RPE 9.
 2026-12-19|A|BP:1x4@85/8,2x4@82.5/7.5
-2026-12-20|N|SQ:1x3@125/8,1x3@122.5/7;BP:1x3@87.5/8,1x3@85/7;SD:1x2@177.5/8,1x2@172.5/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
+2026-12-20|N|SQ:1x4@122.5/7,1x4@0/8,1x4@120/7;BP:1x3@87.5/8,1x3@85/7;SD:1x2@177.5/8,1x2@172.5/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose. Squat: 122.5x4. Only if 122.5 felt easy, do 1 more set of 4 up to RPE 8, no more than 127.5 (skip it otherwise). Then back-off 120x4.
 2026-12-21|A||
 2026-12-23|A|SQ:1x4@130/8,2x4@117.5/7;BP:1x5@82.5/8,2x5@77.5/7|Bench top set can be 87.5 if Wed 16 Dec's 82.5x5 felt RPE 8 or easier.
 2026-12-24|A|SD:1x3@185/8,2x3@167.5/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.

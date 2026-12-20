@@ -1,5 +1,16 @@
 [
   {
+    "version": "lifts-v35",
+    "date": "2026-12-20",
+    "lines": [
+      "Fixed: max days no longer copy today's estimated max. 10 Jan shows 152.5, 102.5, 210 and 14 Feb shows 162.5, 112.5, 217.5. Only the next max day, in the week before it, adjusts from your recent sets.",
+      "Fixed: the lighter weeks now start on Sunday 17 Jan and Sunday 21 Feb, with the plan's lighter weights. 24 Jan and 28 Feb are normal SBD days again.",
+      "Fixed: Sundays 14 Mar to 4 Apr are SBD days with doubles, as in the plan, instead of light squat practice.",
+      "Fixed: Saturday bench in weeks 13 to 16, and taper and meet-week weights, now match the plan. The deadlift opener moved to Sun 18 Apr, and Mon 19 Apr is rest.",
+      "Small fixes: Sun 27 Dec squat 135, Sun 3 Jan sumo 195."
+    ]
+  },
+  {
     "version": "lifts-v34",
     "date": "2026-12-20",
     "lines": [

@@ -69,11 +69,15 @@ function plateSVG(total) {
   const txt = !p.side.length ? (total <= st.bar ? 'Empty bar' : 'Collars only') : 'Per side: ' + p.side.map(fmtKg).join(' · ') + (p.collar ? ' + collar' : '');
   return `<div class="platebox">${s}<p>${esc(txt)}${p.ok ? '' : ` <span class="acc">(${fmtKg(p.left)} kg short each side)</span>`}</p></div>`;
 }
-// Planned weight for a set. On a max day the single comes from your estimated max over the last 4 weeks (about 95%).
+// Planned weight for a set. Max days use the plan's weights. Only the next max day, once it's 7 days away or less,
+// takes its single from your estimated max over the last 4 weeks (about 95%), so later max days keep their progression.
 function planW(g, it, date) {
   if (!g.kg) return 0;
   const p = P.PLAN.find(x => x.date === date);
-  if (p && p.max && g.sets === 1 && g.reps === 1) { const m = maxNow(C.MAIN[it.family]); if (m) return C.r25(m * 0.95); }
+  if (p && p.max && g.sets === 1 && g.reps === 1) {
+    const td = ymd(today()), next = P.PLAN.find(x => x.max && x.date >= td);
+    if (next && next.date === date && date <= ymd(addDays(today(), 7))) { const m = maxNow(C.MAIN[it.family]); if (m) return C.r25(m * 0.95); }
+  }
   return P.adjusted(g, it.name, date, S().offsets);
 }
 const kgText = (g, it, date) => g.kg ? fmtKg(planW(g, it, date)) : 'work up';

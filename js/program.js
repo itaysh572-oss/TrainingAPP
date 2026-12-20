@@ -72,8 +72,8 @@ const RAW = `
 2027-03-06|A|BP:1x4@102.5/8,1x4@100/7.5|Mock meet tomorrow, so 2 sets.
 2027-03-07|T,N|SQ:1x1@160/8,1x1@167.5/9,1x1@172.5/9.5;BP:1x1@112.5/8,1x1@117.5/9,1x1@120/9.5;SD:1x1@210/8,1x1@220/9,1x1@227.5/9.5|Mock meet: 3 attempts per lift, with competition commands. Opener about RPE 8, second about RPE 9. Take the third only if the second moved well, and skip it if the second grinds. Bench third: 120 to 122.5 by feel. These weights get rechecked after the 14 Feb max day.
 2027-03-08|H||Lighter week after the mock meet.
-2027-03-10|H|SQ:2x4@140/7;BP:2x5@95/7|Lighter week after the mock meet: easy sets, RPE 7.
-2027-03-11|H|SD:2x3@192.5/7|Lighter week after the mock meet: easy sets, RPE 7, no paused sumo.
+2027-03-10|H|SQ:2x4@137.5/7;BP:2x5@95/7|Lighter week after the mock meet: easy sets, RPE 7.
+2027-03-11|H|SD:2x3@187.5/7|Lighter week after the mock meet: easy sets, RPE 7, no paused sumo.
 2027-03-13|H|BP:2x4@100/7|Lighter week after the mock meet: easy sets, RPE 7.
 2027-03-14|N|SQ:2x2@142.5/7;SD:1x2@180/7|Light practice: smooth reps, nothing hard. Bench was yesterday.
 2027-03-15|L||Or rest if you feel tired.

@@ -1,5 +1,12 @@
 [
   {
+    "version": "lifts-v38",
+    "date": "2026-12-20",
+    "lines": [
+      "Max tab: tap a dot on the graph to see that day's estimated max and the set it came from, like \"20 Dec · 102 kg · from 85×4 @8\". Tap another dot to switch, or tap empty space to hide it."
+    ]
+  },
+  {
     "version": "lifts-v37",
     "date": "2026-12-20",
     "lines": [

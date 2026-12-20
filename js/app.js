@@ -386,7 +386,7 @@ function vMax() {
   h += `</div>${tot ? `<p class="wksum">Estimated total ${Math.round(tot)} kg</p>` : ''}`;
   if (!ser.length) return h + `<div class="empty">No sets of ${esc(display(name))} yet.</div>`;
   const best = ser.reduce((a, p) => p.e1 > a.e1 ? p : a, { e1: 0 });
-  h += `<div class="card chart"><div class="row"><h3 class="sp">${esc(display(name))}</h3><div class="seg" style="margin:0;width:auto">${[[90, '3M'], [180, '6M'], [365, '1Y'], [0, 'All']].map(([d, l]) => `<button style="min-width:40px" aria-pressed="${ui.range === d}" data-act="range" data-d="${d}">${l}</button>`).join('')}</div></div><svg id="e1chart" height="210" role="img" aria-label="Estimated one rep max over time"></svg><p class="sub small">Best set of each session. Highest ever: ${Math.round(best.e1)} kg on ${esc(fmtDate(parseDay(best.date), false))} ${best.date.slice(0, 4)}. RPE counts as reps left; a set with no RPE counts as all-out.</p></div>`;
+  h += `<div class="card chart"><div class="row"><h3 class="sp">${esc(display(name))}</h3><div class="seg" style="margin:0;width:auto">${[[90, '3M'], [180, '6M'], [365, '1Y'], [0, 'All']].map(([d, l]) => `<button style="min-width:40px" aria-pressed="${ui.range === d}" data-act="range" data-d="${d}">${l}</button>`).join('')}</div></div><svg id="e1chart" height="210" role="img" aria-label="Estimated one rep max over time"></svg><p class="sub small">Tap a dot to see that day's estimated max and the set it came from. Best set of each session. Highest ever: ${Math.round(best.e1)} kg on ${esc(fmtDate(parseDay(best.date), false))} ${best.date.slice(0, 4)}. RPE counts as reps left; a set with no RPE counts as all-out.</p></div>`;
   const tr = S().sessions.length ? weekReport(S(), today()).lines.filter(l => l.kind === 'e1') : [];
   if (tr.length) h += `<h2>Trend</h2><div class="card"><ul class="list ins">${tr.map(l => `<li class="${l.tone}">${esc(l.text)}</li>`).join('')}</ul></div>`;
   h += lastMeetCard(ui.lift, maxNow(name));
@@ -443,7 +443,23 @@ function drawMax() {
   const tx = Math.min(Math.max(X(top.t), L + 30), W - R - 30);
   s += `<text x="${tx}" y="${Math.max(12, Y(top.v) - 9)}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${Math.round(top.v)}</text>`;
   if (showMeet) { const mx = X(meetT); s += `<line x1="${mx}" x2="${mx}" y1="${T}" y2="${H - B}" stroke="var(--acc)" stroke-width="2"/><text x="${mx - 5}" y="${T + 8}" text-anchor="end" style="fill:var(--acc-ink);font-weight:700">Meet</text>`; const nowX = X(now); s += `<line x1="${nowX}" x2="${nowX}" y1="${T}" y2="${H - B}" stroke="var(--faint)" stroke-dasharray="2 3"/>`; }
+  // Tapped dot: a guide line, a ring and a label with the date, estimated max and the set it came from.
+  const pts = ser.map(p => ({ x: X(p.t), y: Y(p.v), p }));
+  const sel = ui.e1Sel && ui.e1Sel.name === name ? pts.find(q => q.p.p.date === ui.e1Sel.date && q.p.v === ui.e1Sel.v) : null;
+  if (sel) {
+    const q = sel.p.p, txt = `${fmtDate(parseDay(q.date), false)} · ${Math.round(sel.p.v)} kg · from ${fmtKg(q.w)}×${q.r}${q.rpe ? ' @' + q.rpe : ''}`;
+    const bw = Math.min(W - 8, txt.length * 6.6 + 16), bx = Math.min(Math.max(sel.x - bw / 2, 4), W - bw - 4), by = sel.y - 34 < 2 ? sel.y + 12 : sel.y - 34;
+    s += `<line x1="${sel.x}" x2="${sel.x}" y1="${T}" y2="${H - B}" stroke="var(--faint)"/><circle cx="${sel.x}" cy="${sel.y}" r="6" fill="none" stroke="var(--acc)" stroke-width="2"/>`;
+    s += `<rect x="${bx}" y="${by}" width="${bw}" height="22" rx="6" fill="var(--card2)" stroke="var(--line)"/><text x="${bx + bw / 2}" y="${by + 15}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${esc(txt)}</text>`;
+  }
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+  svg.style.cursor = 'pointer';
+  svg.onclick = ev => {
+    const r = svg.getBoundingClientRect(); const x = (ev.clientX - r.left) * W / r.width, y = (ev.clientY - r.top) * H / r.height;
+    let best = null, bd = Infinity; for (const q of pts) { const d = Math.hypot(q.x - x, (q.y - y) * 0.5); if (d < bd) { bd = d; best = q; } }
+    ui.e1Sel = best && bd < 28 ? { name, date: best.p.p.date, v: best.p.v } : null;
+    drawMax();
+  };
 }
 function drawVol() {
   const name = liftName();

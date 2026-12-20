@@ -438,18 +438,19 @@ function drawMax() {
   const every = Math.ceil(months.length / 6);
   months.forEach((d, i) => { if (i % every === 0) s += `<text x="${X(+d)}" y="${H - 5}" text-anchor="middle">${C.monShort(d.getMonth())}</text>`; });
   s += `<path d="${smooth(ser.map(p => [X(p.t), Y(p.v)]))}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
-  for (const p of ser) s += `<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="${prs.has(p) ? 3.5 : 2}" fill="${prs.has(p) ? 'var(--acc)' : 'var(--ink)'}"/>`;
+  for (const p of ser) s += `<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="${prs.has(p) ? 3.5 : 2}" fill="${prs.has(p) ? 'var(--acc-line)' : 'var(--ink)'}"/>`;
   const top = ser.reduce((a, p) => p.v > a.v ? p : a, ser[0]);
   const tx = Math.min(Math.max(X(top.t), L + 30), W - R - 30);
-  s += `<text x="${tx}" y="${Math.max(12, Y(top.v) - 9)}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${Math.round(top.v)}</text>`;
-  if (showMeet) { const mx = X(meetT); s += `<line x1="${mx}" x2="${mx}" y1="${T}" y2="${H - B}" stroke="var(--acc)" stroke-width="2"/><text x="${mx - 5}" y="${T + 8}" text-anchor="end" style="fill:var(--acc-ink);font-weight:700">Meet</text>`; const nowX = X(now); s += `<line x1="${nowX}" x2="${nowX}" y1="${T}" y2="${H - B}" stroke="var(--faint)" stroke-dasharray="2 3"/>`; }
+  const selOn = ui.e1Sel && ui.e1Sel.name === name; // the tapped dot's label replaces the top-value label
+  if (!selOn) s += `<text x="${tx}" y="${Math.max(12, Y(top.v) - 9)}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${Math.round(top.v)}</text>`;
+  if (showMeet) { const mx = X(meetT); s += `<line x1="${mx}" x2="${mx}" y1="${T}" y2="${H - B}" stroke="var(--acc-line)" stroke-width="2"/><text x="${mx - 5}" y="${T + 8}" text-anchor="end" style="fill:var(--acc-ink);font-weight:700">Meet</text>`; const nowX = X(now); s += `<line x1="${nowX}" x2="${nowX}" y1="${T}" y2="${H - B}" stroke="var(--faint)" stroke-dasharray="2 3"/>`; }
   // Tapped dot: a guide line, a ring and a label with the date, estimated max and the set it came from.
   const pts = ser.map(p => ({ x: X(p.t), y: Y(p.v), p }));
   const sel = ui.e1Sel && ui.e1Sel.name === name ? pts.find(q => q.p.p.date === ui.e1Sel.date && q.p.v === ui.e1Sel.v) : null;
   if (sel) {
     const q = sel.p.p, txt = `${fmtDate(parseDay(q.date), false)} · ${Math.round(sel.p.v)} kg · from ${fmtKg(q.w)}×${q.r}${q.rpe ? ' @' + q.rpe : ''}`;
     const bw = Math.min(W - 8, txt.length * 6.6 + 16), bx = Math.min(Math.max(sel.x - bw / 2, 4), W - bw - 4), by = sel.y - 34 < 2 ? sel.y + 12 : sel.y - 34;
-    s += `<line x1="${sel.x}" x2="${sel.x}" y1="${T}" y2="${H - B}" stroke="var(--faint)"/><circle cx="${sel.x}" cy="${sel.y}" r="6" fill="none" stroke="var(--acc)" stroke-width="2"/>`;
+    s += `<line x1="${sel.x}" x2="${sel.x}" y1="${T}" y2="${H - B}" stroke="var(--faint)"/><circle cx="${sel.x}" cy="${sel.y}" r="6" fill="none" stroke="var(--acc-line)" stroke-width="2"/>`;
     s += `<rect x="${bx}" y="${by}" width="${bw}" height="22" rx="6" fill="var(--card2)" stroke="var(--line)"/><text x="${bx + bw / 2}" y="${by + 15}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${esc(txt)}</text>`;
   }
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
@@ -466,7 +467,7 @@ function drawVol() {
   const vs = $('#volchart'); if (!vs) return; const wk = C.weekly(S().sessions, name, 12, today());
   const VW = vs.clientWidth || 340, VH = 160, vmax = Math.max(1, ...wk.map(w => w.vol)); const bw = (VW - 8) / wk.length;
   let v = '';
-  wk.forEach((w, i) => { const hh = (VH - 40) * w.vol / vmax; const x = 4 + i * bw; v += `<rect x="${x + 3}" y="${VH - 20 - hh}" width="${bw - 6}" height="${Math.max(hh, w.vol ? 2 : 0)}" rx="3" fill="${i === wk.length - 1 ? 'var(--acc)' : 'var(--faint)'}"/>`; if (w.top) v += `<text x="${x + bw / 2}" y="${VH - 24 - hh}" text-anchor="middle">${fmtKg(w.top)}</text>`; if (i % 2 === wk.length % 2) v += `<text x="${x + bw / 2}" y="${VH - 5}" text-anchor="middle">${w.start.getDate()} ${C.monShort(w.start.getMonth())}</text>`; });
+  wk.forEach((w, i) => { const hh = (VH - 40) * w.vol / vmax; const x = 4 + i * bw; v += `<rect x="${x + 3}" y="${VH - 20 - hh}" width="${bw - 6}" height="${Math.max(hh, w.vol ? 2 : 0)}" rx="3" fill="${i === wk.length - 1 ? 'var(--acc-line)' : 'var(--faint)'}"/>`; if (w.top) v += `<text x="${x + bw / 2}" y="${VH - 24 - hh}" text-anchor="middle">${fmtKg(w.top)}</text>`; if (i % 2 === wk.length % 2) v += `<text x="${x + bw / 2}" y="${VH - 5}" text-anchor="middle">${w.start.getDate()} ${C.monShort(w.start.getMonth())}</text>`; });
   vs.setAttribute('viewBox', `0 0 ${VW} ${VH}`); vs.innerHTML = v;
 }
 function niceStep(x) { const p = Math.pow(10, Math.floor(Math.log10(x))); const n = x / p; return (n < 1.5 ? 1 : n < 3.5 ? 2.5 : n < 7.5 ? 5 : 10) * p; }
@@ -515,7 +516,7 @@ function drawBody() {
   const X = t => L + (t - t0) / (t1 - t0) * (W - L - R), Y = v => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
   let s = ''; const st = niceStep((y1 - y0) / 3) || 1;
   for (let v = Math.ceil(y0 / st) * st; v <= y1; v += st) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${fmtKg(v)}</text>`;
-  s += `<line x1="${L}" x2="${W - R}" y1="${Y(wc)}" y2="${Y(wc)}" stroke="var(--acc)" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+  s += `<line x1="${L}" x2="${W - R}" y1="${Y(wc)}" y2="${Y(wc)}" stroke="var(--acc-line)" stroke-dasharray="5 4" stroke-width="1.5"/>`;
   for (const b of tr) s += `<circle cx="${X(+parseDay(b.date))}" cy="${Y(b.kg)}" r="2.5" fill="var(--faint)"/>`;
   s += `<path d="${smooth(tr.map(b => [X(+parseDay(b.date)), Y(b.avg)]))}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
   s += `<text x="${L}" y="${H - 5}">${esc(fmtDate(parseDay(tr[0].date), false))}</text><text x="${W - R}" y="${H - 5}" text-anchor="end">${esc(fmtDate(parseDay(tr[tr.length - 1].date), false))}</text>`;
@@ -611,7 +612,7 @@ function renderEditor() {
   let h = head(esc(display(ex.name)) + ` <span class="mute" style="font-weight:500">· ${n}</span>`);
   h += `<div class="wt"><button class="stepb" data-act="w" data-d="-5">−5</button><button class="stepb" data-act="w" data-d="-2.5">−2.5</button>${ed.typing === 'w' ? `<input inputmode="decimal" value="${fmtKg(st.w)}" data-in="ew" aria-label="Weight in kg">` : `<button class="v big" data-act="typeW">${fmtKg(st.w) || 0}<small>kg</small></button>`}<button class="stepb" data-act="w" data-d="2.5">+2.5</button><button class="stepb" data-act="w" data-d="5">+5</button></div>`;
   h += plateSVG(st.w || 0);
-  h += `<div class="rp"><button class="stepb" data-act="r" data-d="-1">−</button><div class="v big">${st.r || 0}<small>reps</small></div><button class="stepb" data-act="r" data-d="1">+</button></div>`;
+  h += `<div class="rp"><button class="stepb" data-act="r" data-d="-1" aria-label="One rep fewer">−</button><div class="v big">${st.r || 0}<small>reps</small></div><button class="stepb" data-act="r" data-d="1" aria-label="One rep more">+</button></div>`;
   h += `<div class="lbl">RPE${st.tRpe ? ` · target ${st.tRpe}` : ''}</div><div class="chips">${rpes.map(r => `<button class="chip ${st.tRpe === r ? 't' : ''}" aria-pressed="${st.rpe === r}" data-act="rpe" data-v="${r}">${r}</button>`).join('')}</div>`;
   h += `<div class="chips"><button class="chip" aria-pressed="${!!st.warm}" data-act="warmTog">Warm-up set</button></div>`;
   h += `<input class="field" placeholder="Note for this set" value="${esc(st.note || '')}" data-in="enote">`;

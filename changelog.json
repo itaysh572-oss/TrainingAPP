@@ -1,5 +1,15 @@
 [
   {
+    "version": "lifts-v43",
+    "date": "2026-12-20",
+    "lines": [
+      "New look: deep slate background with a bright volt-green accent, bolder numbers, rounder cards with soft shadows, and a highlighted tab in the bottom bar. Light mode got the same treatment.",
+      "Easier to read and tap: stronger contrast on all text, text that follows your iPhone text size, buttons at least 44 pixels tall, and clear outlines when you move around with a keyboard.",
+      "Smoother feel: buttons and cards press in slightly when you tap them.",
+      "Nothing in your plan, your logged workouts or how the app works has changed."
+    ]
+  },
+  {
     "version": "lifts-v42",
     "date": "2026-12-20",
     "lines": [

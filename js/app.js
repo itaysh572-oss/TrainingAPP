@@ -524,7 +524,7 @@ function drawBody() {
 }
 
 /* meet */
-const PLAN_OPENERS = { squat: 162.5, bench: 112.5, dead: 212.5 };
+const PLAN_OPENERS = { squat: 160, bench: 115, dead: 210 }; // the plan's openers (Itay, 20 Dec 2026)
 function estMax(lk) { const ser = C.e1Series(S().sessions, C.MAIN[lk]).filter(p => p.date >= ymd(addDays(today(), -42))); return ser.length ? Math.max(...ser.map(p => p.e1)) : 0; }
 function attemptsFor(lk) {
   const m = S().meet; if (m.attempts[lk]) return m.attempts[lk];

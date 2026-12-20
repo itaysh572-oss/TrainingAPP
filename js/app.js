@@ -199,6 +199,7 @@ function vWeek(t) {
     let st = '';
     if (logs.length) st = '<span class="st ok">Done</span>';
     else if (p && p.max) st = '<span class="st now">Max day</span>';
+    else if (p && p.test) st = '<span class="st now">Mock meet</span>';
     else if (isToday && p) st = '<span class="st now">Today</span>';
     else if (hasPlan && past) st = `<span class="st miss">${p.optional ? 'Skipped' : 'Not logged'}</span>`;
     else if (p && p.optional) st = '<span class="st">Optional</span>';

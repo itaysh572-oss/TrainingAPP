@@ -1,6 +1,6 @@
 // The meet prep plan, from the "Powerlifting meet prep program" doc (Dec 14 2026).
 // Line: date | flags | lifts | note.  Flags: O optional (alt day after ~), A full accessories,
-// M max-out day (singles at RPE 8.5-9), H half accessory sets, L 1-2 accessories at half sets, N no accessories.
+// M max-out day (singles at RPE 8.5-9), T mock meet (3 attempts per lift), H half accessory sets, L 1-2 accessories at half sets, N no accessories.
 // Lifts: KEY:sets x reps @ kg / RPE, groups split by commas, lifts by semicolons.
 import { parseDay, addDays, ymd, r25 } from './core.js';
 
@@ -69,12 +69,12 @@ const RAW = `
 2027-03-01|H||Lighter week.
 2027-03-03|A|SQ:1x4@150/9,2x4@135/7;BP:1x5@102.5/9,2x5@97.5/7
 2027-03-04|A|SD:1x3@205/9,2x3@185/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
-2027-03-06|A|BP:1x4@102.5/8,1x4@100/7.5|Max day tomorrow, so 2 sets.
-2027-03-07|M,N|SQ:1x1@165/9;BP:1x1@115/9;SD:1x1@212.5/9|Max day: work up to one heavy single on squat, bench and sumo, RPE 8.5 to 9. Stop at 9, no grinders and no back-off sets. Weights are a guide; the app updates them from your recent sets.
-2027-03-08|A||
-2027-03-10|A|SQ:1x4@152.5/9,2x4@137.5/7;BP:1x5@105/9,2x5@100/7
-2027-03-11|A|SD:1x3@207.5/9,2x3@187.5/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
-2027-03-13|A|BP:1x4@105/8,2x4@102.5/7.5
+2027-03-06|A|BP:1x4@102.5/8,1x4@100/7.5|Mock meet tomorrow, so 2 sets.
+2027-03-07|T,N|SQ:1x1@160/8,1x1@167.5/9,1x1@172.5/9.5;BP:1x1@112.5/8,1x1@117.5/9,1x1@120/9.5;SD:1x1@210/8,1x1@220/9,1x1@227.5/9.5|Mock meet: 3 attempts per lift, with competition commands. Opener about RPE 8, second about RPE 9. Take the third only if the second moved well, and skip it if the second grinds. Bench third: 120 to 122.5 by feel. These weights get rechecked after the 14 Feb max day.
+2027-03-08|H||Lighter week after the mock meet.
+2027-03-10|H|SQ:2x4@140/7;BP:2x5@95/7|Lighter week after the mock meet: easy sets, RPE 7.
+2027-03-11|H|SD:2x3@192.5/7|Lighter week after the mock meet: easy sets, RPE 7, no paused sumo.
+2027-03-13|H|BP:2x4@100/7|Lighter week after the mock meet: easy sets, RPE 7.
 2027-03-14|N|SQ:2x2@142.5/7;SD:1x2@180/7|Light practice: smooth reps, nothing hard. Bench was yesterday.
 2027-03-15|L||Or rest if you feel tired.
 2027-03-17|L|SQ:4x3@145/8;BP:4x3@102.5/8
@@ -119,7 +119,7 @@ export const PLAN = RAW.trim().split('\n').map(line => {
       groups: groups.split(',').filter(g => !g.endsWith('/w')).map(g => { const m = /(\d+)x(\d+)@([\d.]+)\/([\d.]+)/.exec(g); return { sets: +m[1], reps: +m[2], kg: +m[3], rpe: +m[4] }; }),
     };
   });
-  return { date, max: f.includes('M'), optional: !!opt, alt: opt && opt.includes('~') ? opt.split('~')[1] : null, acc, items, note: note || '' };
+  return { date, max: f.includes('M'), test: f.includes('T'), optional: !!opt, alt: opt && opt.includes('~') ? opt.split('~')[1] : null, acc, items, note: note || '' };
 });
 export const MEET_PLAN_DATE = '2027-04-25';
 
@@ -179,6 +179,7 @@ export function phaseOf(w) {
   if (w < 0) return 'Before the plan';
   if (w === 0) return 'Re-entry';
   if (w === 5 || w === 10) return 'Lighter week';
+  if (w === 12) return 'Mock meet, then a lighter week';
   if (w >= 13 && w <= 16) return 'Peak';
   if (w === 17) return 'Taper';
   if (w === 18) return 'Meet week';

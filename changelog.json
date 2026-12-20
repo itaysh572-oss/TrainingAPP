@@ -1,5 +1,15 @@
 [
   {
+    "version": "lifts-v33",
+    "date": "2026-12-20",
+    "lines": [
+      "Sun 7 Mar is now a mock meet instead of a max day: 3 attempts per lift, with competition commands.",
+      "Squat 160, 167.5, 172.5. Paused bench 112.5, 117.5, 120 to 122.5 by feel. Sumo 210, 220, 227.5. Take the third only if the second moved well.",
+      "Mon 8 to Sat 13 Mar is a lighter week: 2 easy sets at RPE 7, and no paused sumo.",
+      "These weights get rechecked after the 14 Feb max day. 10 Jan and 14 Feb stay the same."
+    ]
+  },
+  {
     "version": "lifts-v32",
     "date": "2026-12-18",
     "lines": [

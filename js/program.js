@@ -22,52 +22,52 @@ const RAW = `
 2026-12-26|A|BP:2x4@85/7.5|Bench at RPE 7.5 so you're fresh for Sunday.
 2026-12-27|N|SQ:1x3@135/8,1x3@130/7;BP:1x3@90/8,1x3@87.5/7;SD:1x2@190/8,1x2@185/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2026-12-28|A||
-2026-12-30|A|SQ:1x4@132.5/8,2x4@120/7;BP:1x5@85/8,2x5@80/7
+2026-12-30|A|SQ:1x4@132.5/8,2x4@120/7;BP:1x5@87.5/8,2x5@82.5/7
 2026-12-31|A|SD:1x3@187.5/8,2x3@170/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-01-02|A|BP:1x4@90/8,2x4@87.5/7.5
 2027-01-03|N|SQ:1x3@137.5/8,1x3@132.5/7;BP:1x3@92.5/8,1x3@90/7;SD:1x2@195/8,1x2@187.5/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2027-01-04|A||
-2027-01-06|A|SQ:1x4@135/8,2x4@122.5/7;BP:1x5@87.5/8,2x5@82.5/7
+2027-01-06|A|SQ:1x4@135/8,2x4@122.5/7;BP:1x5@90/8,2x5@85/7
 2027-01-07|A|SD:1x3@190/8,2x3@172.5/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-01-09|A|BP:1x4@92.5/8,1x4@90/7.5|Max day tomorrow, so 2 sets.
 2027-01-10|M,N|SQ:1x1@152.5/9;BP:1x1@105/9;SD:1x1@210/9|Max day: work up to one heavy single on squat, bench and sumo, RPE 8.5 to 9. Stop at 9, no grinders and no back-off sets. In the week before, the app may adjust these weights from your recent sets.
 2027-01-11|A||
-2027-01-13|A|SQ:1x4@137.5/8,2x4@125/7;BP:1x5@90/8,2x5@85/7
+2027-01-13|A|SQ:1x4@137.5/8,2x4@125/7;BP:1x5@92.5/8,2x5@87.5/7
 2027-01-14|A|SD:1x3@192.5/8,2x3@175/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-01-16|A|BP:1x4@95/8,2x4@92.5/7.5
 2027-01-17|N|SQ:2x3@137.5/7;BP:2x3@95/7;SD:2x2@192.5/7|Lighter week: easy sets, RPE 7.
 2027-01-18|H||Lighter week.
-2027-01-20|H|SQ:2x4@125/7;BP:2x5@80/7
+2027-01-20|H|SQ:2x4@125/7;BP:2x5@82.5/7
 2027-01-21|H|SD:2x3@172.5/7
 2027-01-23|H|BP:2x4@85/7
 2027-01-24|N|SQ:1x3@142.5/8,1x3@137.5/7;BP:1x3@97.5/8,1x3@95/7;SD:1x2@200/8,1x2@192.5/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2027-01-25|A||
-2027-01-27|A|SQ:1x4@140/8.5,2x4@127.5/7;BP:1x5@92.5/8.5,2x5@87.5/7
+2027-01-27|A|SQ:1x4@140/8.5,2x4@127.5/7;BP:1x5@95/8.5,2x5@90/7
 2027-01-28|A|SD:1x3@195/8.5,2x3@177.5/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-01-30|A|BP:1x4@97.5/8,2x4@95/7.5
 2027-01-31|N|SQ:1x3@145/8,1x3@140/7;BP:1x3@100/8,1x3@97.5/7;SD:1x2@202.5/8,1x2@195/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2027-02-01|A||
-2027-02-03|A|SQ:1x4@142.5/8.5,2x4@130/7;BP:1x5@95/8.5,2x5@90/7
+2027-02-03|A|SQ:1x4@142.5/8.5,2x4@130/7;BP:1x5@97.5/8.5,2x5@92.5/7
 2027-02-04|A|SD:1x3@197.5/8.5,2x3@180/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-02-06|A|BP:1x4@100/8,2x4@97.5/7.5
 2027-02-07|N|SQ:1x3@147.5/8,1x3@142.5/7;BP:1x3@102.5/8,1x3@100/7;SD:1x2@205/8,1x2@197.5/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2027-02-08|A||
-2027-02-10|A|SQ:1x4@145/8.5,2x4@132.5/7;BP:1x5@97.5/8.5,2x5@92.5/7
+2027-02-10|A|SQ:1x4@145/8.5,2x4@132.5/7;BP:1x5@100/8.5,2x5@95/7
 2027-02-11|A|SD:1x3@200/8.5,2x3@182.5/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-02-13|A|BP:1x4@102.5/8,1x4@100/7.5|Max day tomorrow, so 2 sets.
 2027-02-14|M,N|SQ:1x1@162.5/9;BP:1x1@115/9;SD:1x1@217.5/9|Max day: work up to one heavy single on squat, bench and sumo, RPE 8.5 to 9. Stop at 9, no grinders and no back-off sets. In the week before, the app may adjust these weights from your recent sets.
 2027-02-15|A||
-2027-02-17|A|SQ:1x4@147.5/8.5,2x4@135/7;BP:1x5@100/8.5,2x5@95/7
+2027-02-17|A|SQ:1x4@147.5/8.5,2x4@135/7;BP:1x5@102.5/8.5,2x5@97.5/7
 2027-02-18|A|SD:1x3@202.5/8.5,2x3@185/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-02-20|A|BP:1x4@105/8,2x4@102.5/7.5
 2027-02-21|N|SQ:2x3@145/7;BP:2x3@105/7;SD:2x2@200/7|Lighter week: easy sets, RPE 7.
 2027-02-22|H||Lighter week.
-2027-02-24|H|SQ:2x4@132.5/7;BP:2x5@90/7
+2027-02-24|H|SQ:2x4@132.5/7;BP:2x5@92.5/7
 2027-02-25|H|SD:2x3@182.5/7
 2027-02-27|H|BP:2x4@95/7
 2027-02-28|N|SQ:1x3@152.5/8,1x3@147.5/7;BP:1x3@107.5/8,1x3@105/7;SD:1x2@210/8,1x2@202.5/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2027-03-01|A||
-2027-03-03|A|SQ:1x4@150/9,2x4@137.5/7;BP:1x5@102.5/9,2x5@97.5/7
+2027-03-03|A|SQ:1x4@150/9,2x4@137.5/7;BP:1x5@105/9,2x5@100/7
 2027-03-04|A|SD:1x3@205/9,2x3@187.5/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-03-06|A|BP:2x3@100/7|Kept light before tomorrow's mock meet.
 2027-03-07|T,N|SQ:1x1@160/8,1x1@167.5/9,1x1@172.5/9.5;BP:1x1@115/8,1x1@120/9,1x1@122.5/9.5;SD:1x1@210/8,1x1@220/9,1x1@227.5/9.5|Mock meet: 3 attempts per lift, with competition commands. Opener about RPE 8, second about RPE 9. Take the third only if the second moved well, and skip it if the second grinds. Bench third: 122.5 to 125 by feel. These weights get rechecked after the 14 Feb max day.
@@ -82,17 +82,17 @@ const RAW = `
 2027-03-20|L|BP:1x4@105/8,2x4@102.5/7.5
 2027-03-21|N|SQ:1x2@150/7,1x2@142.5/7;BP:1x2@107.5/7,1x2@102.5/7;SD:1x2@197.5/7,1x2@187.5/7|Sunday is the lighter day in the peak: all RPE 7 or easier.
 2027-03-22|L||Or rest if you feel tired.
-2027-03-24|L|SQ:1x1@160/8,3x2@150/7;BP:1x1@115/8,3x2@107.5/7
-2027-03-25|L|SD:1x1@212.5/8,2x2@197.5/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
+2027-03-24|L|SQ:1x1@160/8,3x2@152.5/7.5;BP:1x1@115/8,3x2@107.5/7.5
+2027-03-25|L|SD:1x1@212.5/8,2x2@200/7.5;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-03-27|L|BP:1x3@107.5/8,2x3@105/7.5
 2027-03-28|N|SQ:1x2@155/7.5,1x2@147.5/7;BP:1x2@110/7.5,1x2@105/7;SD:1x2@202.5/7.5,1x2@192.5/7|Peak Sunday: top doubles at RPE 7.5, then RPE 7.
 2027-03-29|L||Or rest if you feel tired.
-2027-03-31|L|SQ:1x1@165/8.5,2x2@150/7;BP:1x1@117.5/8.5,2x2@107.5/7
-2027-04-01|L|SD:1x1@215/8.5,1x2@197.5/7
+2027-03-31|L|SQ:1x1@165/8.5,2x2@155/7.5;BP:1x1@117.5/8.5,2x2@110/7.5
+2027-04-01|L|SD:1x1@215/8.5,1x2@202.5/7.5
 2027-04-03|L|BP:1x3@110/8,2x3@107.5/7.5
-2027-04-04|N|SQ:1x2@147.5/7,1x2@140/7;BP:1x2@105/7,1x2@100/7;SD:1x2@192.5/7,1x2@185/7|Back to week 13 weights before Wednesday's heavy singles. All RPE 7 or easier.
+2027-04-04|N|SQ:1x2@155/7.5;BP:1x2@110/7.5;SD:1x2@202.5/7.5|Kept fresh for Wednesday's heavy singles: last Sunday's weights, one set each, RPE 7.5.
 2027-04-05|L||Or rest if you feel tired.
-2027-04-07|L|SQ:1x1@167.5/9,1x2@150/7;BP:1x1@120/9,1x2@107.5/7
+2027-04-07|L|SQ:1x1@167.5/9,1x2@155/7.5;BP:1x1@120/9,1x2@110/7.5
 2027-04-08|L|SD:1x1@220/9
 2027-04-10|L|BP:1x2@112.5/8.5,1x2@107.5/7
 2027-04-11|N|SQ:2x2@140/7;BP:2x2@100/7|Taper: easy sets.

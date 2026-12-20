@@ -78,12 +78,12 @@ const RAW = `
 2027-03-14|N|SQ:1x2@150/8,1x2@142.5/7;BP:1x2@105/8,1x2@100/7;SD:1x2@195/8,1x2@187.5/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2027-03-15|L||Or rest if you feel tired.
 2027-03-17|L|SQ:4x3@145/8;BP:4x3@102.5/8
-2027-03-18|L|SD:3x3@187.5/8
+2027-03-18|L|SD:3x3@187.5/8;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-03-20|L|BP:1x4@100/8,2x4@97.5/7.5
 2027-03-21|N|SQ:1x2@152.5/8,1x2@145/7;BP:1x2@107.5/8,1x2@102.5/7;SD:1x2@200/8,1x2@190/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2027-03-22|L||Or rest if you feel tired.
 2027-03-24|L|SQ:1x1@155/8,3x2@150/7.5;BP:1x1@110/8,3x2@105/7.5
-2027-03-25|L|SD:1x1@205/8,2x2@195/7.5
+2027-03-25|L|SD:1x1@205/8,2x2@195/7.5;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
 2027-03-27|L|BP:1x3@102.5/8,2x3@100/7.5
 2027-03-28|N|SQ:1x2@155/8,1x2@150/7;BP:1x2@110/8,1x2@105/7;SD:1x2@205/8,1x2@195/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2027-03-29|L||Or rest if you feel tired.

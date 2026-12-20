@@ -1,5 +1,12 @@
 [
   {
+    "version": "lifts-v37",
+    "date": "2026-12-20",
+    "lines": [
+      "Fixed: Thu 18 Mar and Thu 25 Mar now include the paused sumo set, as in your plan. It stops 4 weeks before the meet."
+    ]
+  },
+  {
     "version": "lifts-v36",
     "date": "2026-12-20",
     "lines": [

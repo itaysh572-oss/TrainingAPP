@@ -18,8 +18,8 @@ const RAW = `
 2026-12-20|N|SQ:1x4@122.5/7,1x4@120/7;BP:1x3@87.5/8,1x3@85/7;SD:1x2@177.5/8,1x2@172.5/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose. Squat: 122.5x4, then back-off 120x4.
 2026-12-21|A||
 2026-12-22|A|BP:1x3@87.5/8,2x5@82.5/7.5,1x4@82.5/7.5|Bench moved here from Wed 23 this week. 87.5: try 4 reps, stop at 3 if rep 3 feels RPE 8. Then 2x5 at 82.5, RPE 7.5. 4th set: 82.5x4, or 80x5 at RPE 7 if the 82.5x5 sets felt harder than 7.5.
-2026-12-23|N|SQ:1x4@130/8,2x4@117.5/7|Squat only this week: bench and upper accessories moved to Tue 22.
-2026-12-24|A|SD:1x3@185/8,2x3@167.5/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
+2026-12-23|A|SQ:1x4@130/8,2x4@117.5/7|This week: squat, then your pull workout moved here from Thursday. Bench was on Tue 22.
+2026-12-24|A|SD:1x3@185/8,2x3@167.5/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9. This week: hip thrust after, pull was on Wed 23.
 2026-12-26|A|BP:2x4@85/7.5|Bench at RPE 7.5 so you're fresh for Sunday.
 2026-12-27|N|SQ:1x3@135/8,1x3@130/7;BP:1x3@90/8,1x3@87.5/7;SD:1x2@190/8,1x2@185/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2026-12-28|A||
@@ -148,6 +148,8 @@ const MON_TEXT = 'hip thrust 1-2 sets, back extension 2×7-8 at 95 kg (RPE 8), l
 const LEG_DAYS = {
   '2026-12-16': { text: 'upper', slots: [] },
   '2026-12-17': { text: 'legs, with hip thrust', slots: [] },
+  '2026-12-23': { text: 'pull: machines, cables and pull-ups, nothing that loads your lower back', slots: [] },
+  '2026-12-24': { text: 'hip thrust', slots: [] },
 };
 export const isLegMonday = p => !!p && p.acc !== 'N' && !p.items.length && parseDay(p.date).getDay() === 1;
 // The leg accessory slots for a day: a one-off leg day, Monday leg day, or null.

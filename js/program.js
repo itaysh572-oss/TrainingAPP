@@ -20,8 +20,8 @@ const RAW = `
 2026-12-22|A|BP:1x3@87.5/8,2x5@82.5/7.5,1x4@82.5/7.5|Bench moved here from Wed 23 this week. 87.5: try 4 reps, stop at 3 if rep 3 feels RPE 8. Then 2x5 at 82.5, RPE 7.5. 4th set: 82.5x4, or 80x5 at RPE 7 if the 82.5x5 sets felt harder than 7.5.
 2026-12-23|A|SQ:1x4@130/8,2x4@117.5/7|This week: squat, then your pull workout moved here from Thursday. Bench was on Tue 22.
 2026-12-24|A|SD:1x3@185/8,2x3@167.5/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9. This week: hip thrust after, pull was on Wed 23.
-2026-12-26|A|BP:2x4@85/7.5|Bench at RPE 7.5 so you're fresh for Sunday.
-2026-12-27|N|SQ:1x3@135/8,1x3@130/7;BP:1x3@90/8,1x3@87.5/7;SD:1x2@190/8,1x2@185/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
+2026-12-26|A|BP:1x3@90/8,2x4@85/7.5|This week Sunday's bench moved here: 90x3 at RPE 8, or 87.5x3 if the 85 warm-up feels heavy. Then 2x4 at 85, RPE 7.5.
+2026-12-27|N|SQ:1x3@135/8,1x3@130/7;SD:1x2@190/8,1x2@185/7|Squat and sumo only this week, bench was on Sat 26. One top set at RPE 8, then one lighter set. If you miss today, skip it: Wed and Thu stay as planned.
 2026-12-28|A||
 2026-12-30|A|SQ:1x4@132.5/8,2x4@120/7;BP:1x5@87.5/8,2x5@82.5/7
 2026-12-31|A|SD:1x3@187.5/8,2x3@170/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
@@ -150,6 +150,7 @@ const LEG_DAYS = {
   '2026-12-17': { text: 'legs, with hip thrust', slots: [] },
   '2026-12-23': { text: 'pull: machines, cables and pull-ups, nothing that loads your lower back', slots: [] },
   '2026-12-24': { text: 'hip thrust', slots: [] },
+  '2026-12-26': { text: 'upper body, plus 1-2 sets chest fly (cable or machine) at RPE 8, not to failure', slots: [] },
 };
 export const isLegMonday = p => !!p && p.acc !== 'N' && !p.items.length && parseDay(p.date).getDay() === 1;
 // The leg accessory slots for a day: a one-off leg day, Monday leg day, or null.
@@ -158,7 +159,7 @@ export const legSlots = p => !p || p.acc === 'N' ? null : LEG_DAYS[p.date] ? LEG
 export function accLine(p) {
   if (!p || p.acc === 'N') return 'No accessories';
   const f = LEG_DAYS[p.date] ? LEG_DAYS[p.date].text : isLegMonday(p) ? MON_TEXT : accFocus(p).join(', ');
-  if (parseDay(p.date).getDay() === 6) return p.acc === 'H' ? 'Accessories, half the sets: upper body without chest' : p.acc === 'L' ? '1 or 2 accessories, half the sets: upper body without chest' : 'Accessories: upper body without chest';
+  if (!LEG_DAYS[p.date] && parseDay(p.date).getDay() === 6) return p.acc === 'H' ? 'Accessories, half the sets: upper body without chest' : p.acc === 'L' ? '1 or 2 accessories, half the sets: upper body without chest' : 'Accessories: upper body without chest';
   if (!p.items.length) return p.acc === 'H' ? `Accessories only, half the sets: ${f}` : p.acc === 'L' ? `Accessories only, 1 or 2, half the sets: ${f}` : `Accessories only: ${f}`;
   return p.acc === 'H' ? `Accessories, half the sets: ${f}` : p.acc === 'L' ? `1 or 2 accessories, half the sets: ${f}` : `Accessories: ${f}`;
 }

@@ -24,7 +24,7 @@ const RAW = `
 2026-12-27|N|SQ:1x3@135/8,1x3@130/7;SD:1x2@190/8,1x2@185/7|Squat and sumo only this week, bench was on Sat 26. One top set at RPE 8, then one lighter set. If you miss today, skip it: Wed and Thu stay as planned.
 2026-12-28|A||
 2026-12-29|A|BP:1x5@87.5/8,2x5@82.5/7|This week Wednesday's bench moved here, with push accessories. Wed 30 is rest.
-2026-12-31|N|SQ:1x4@132.5/8,2x4@125/7;SD:1x3@187.5/8,2x3@170/7|This week squat and sumo together, no paused sumo, pull or accessories. Squat back-offs at 125 only if the 132.5 was full depth and RPE 8 or easier, otherwise 120.
+2026-12-31|N|SQ:1x4@132.5/8,2x4@125/7;SD:1x3@185/8,2x3@167.5/7|This week squat and sumo together, no paused sumo, pull or accessories. Sumo is 2.5 kg lighter because it comes after squats. Squat back-offs at 125 only if the 132.5 was full depth and RPE 8 or easier, otherwise 120.
 2027-01-01|A|BP:1x4@90/8,2x4@87.5/7.5|This week Saturday's bench moved here. Sat 2 Jan is rest.
 2027-01-03|N|SQ:1x3@137.5/8,1x3@132.5/7;BP:1x3@92.5/8,1x3@90/7;SD:1x2@195/8,1x2@187.5/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2027-01-04|A||

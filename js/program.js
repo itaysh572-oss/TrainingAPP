@@ -152,7 +152,7 @@ const LEG_DAYS = {
   '2026-12-24': { text: 'hip thrust', slots: [] },
   '2026-12-26': { text: 'upper body, plus 1-2 sets chest fly (cable or machine) at RPE 8, not to failure', slots: [] },
   '2026-12-29': { text: 'push: chest, shoulders, triceps', slots: [] },
-  '2027-01-01': { text: 'upper body without chest, with pull work (no barbell rows)', slots: [] },
+  '2027-01-01': { text: 'upper body without chest, with pull work', slots: [] },
 };
 export const isLegMonday = p => !!p && p.acc !== 'N' && !p.items.length && parseDay(p.date).getDay() === 1;
 // The leg accessory slots for a day: a one-off leg day, Monday leg day, or null.

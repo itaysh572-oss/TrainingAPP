@@ -1,5 +1,12 @@
 [
   {
+    "version": "lifts-v51",
+    "date": "2026-12-28",
+    "lines": [
+      "Fri 1 Jan accessory line no longer says no barbell rows. Everything else is the same."
+    ]
+  },
+  {
     "version": "lifts-v50",
     "date": "2026-12-28",
     "lines": [

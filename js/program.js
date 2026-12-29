@@ -23,9 +23,10 @@ const RAW = `
 2026-12-26|A|BP:1x3@90/8,2x4@85/7.5|This week Sunday's bench moved here: 90x3 at RPE 8, or 87.5x3 if the 85 warm-up feels heavy. Then 2x4 at 85, RPE 7.5.
 2026-12-27|N|SQ:1x3@135/8,1x3@130/7;SD:1x2@190/8,1x2@185/7|Squat and sumo only this week, bench was on Sat 26. One top set at RPE 8, then one lighter set. If you miss today, skip it: Wed and Thu stay as planned.
 2026-12-28|A||
-2026-12-29|A|BP:1x5@87.5/8,2x5@82.5/7|This week Wednesday's bench moved here, with push accessories. Wed 30 is rest.
-2026-12-31|N|SQ:1x4@132.5/8,2x4@125/7;SD:1x3@185/8,2x3@167.5/7|This week squat and sumo together, no paused sumo, pull or accessories. Sumo is 2.5 kg lighter because it comes after squats. Squat back-offs at 125 only if the 132.5 was full depth and RPE 8 or easier, otherwise 120.
-2027-01-01|A|BP:1x4@90/8,2x4@87.5/7.5|This week Saturday's bench moved here. Sat 2 Jan is rest.
+2026-12-29|A|BP:1x5@87.5/8,2x5@82.5/7|This week Wednesday's bench moved here, with push accessories. Wed 30 is squat only.
+2026-12-30|N|SQ:1x4@132.5/8,2x4@125/7|Squat only this week, bench was on Tue 29. Back-offs at 125 only if the 132.5 was full depth and RPE 8 or easier, otherwise 120.
+2026-12-31|A|SD:1x3@187.5/8,2x3@170/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
+2027-01-02|A|BP:1x4@90/8,2x4@87.5/7.5
 2027-01-03|N|SQ:1x3@137.5/8,1x3@132.5/7;BP:1x3@92.5/8,1x3@90/7;SD:1x2@195/8,1x2@187.5/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
 2027-01-04|A||
 2027-01-06|A|SQ:1x4@135/8,2x4@122.5/7;BP:1x5@90/8,2x5@85/7
@@ -152,7 +153,6 @@ const LEG_DAYS = {
   '2026-12-24': { text: 'hip thrust', slots: [] },
   '2026-12-26': { text: 'upper body, plus 1-2 sets chest fly (cable or machine) at RPE 8, not to failure', slots: [] },
   '2026-12-29': { text: 'push: chest, shoulders, triceps', slots: [] },
-  '2027-01-01': { text: 'upper body without chest, with pull work', slots: [] },
 };
 export const isLegMonday = p => !!p && p.acc !== 'N' && !p.items.length && parseDay(p.date).getDay() === 1;
 // The leg accessory slots for a day: a one-off leg day, Monday leg day, or null.

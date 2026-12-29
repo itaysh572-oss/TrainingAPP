@@ -66,44 +66,37 @@ const RAW = `
 2027-02-22|H||Lighter week.
 2027-02-24|H|SQ:2x4@132.5/7;BP:2x5@92.5/7
 2027-02-25|H|SD:2x3@182.5/7
-2027-02-27|H|BP:2x4@95/7
-2027-02-28|N|SQ:1x3@152.5/8,1x3@147.5/7;BP:1x3@107.5/8,1x3@105/7;SD:1x2@210/8,1x2@202.5/7|SBD day: one top set at RPE 8, then one lighter set. Low volume on purpose.
-2027-03-01|A||
-2027-03-03|A|SQ:1x4@150/9,2x4@137.5/7;BP:1x5@105/9,2x5@100/7
-2027-03-04|A|SD:1x3@205/9,2x3@187.5/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
-2027-03-06|A|BP:2x3@100/7|Kept light before tomorrow's mock meet.
-2027-03-07|T,N|SQ:1x1@160/8,1x1@167.5/9,1x1@172.5/9.5;BP:1x1@115/8,1x1@120/9,1x1@122.5/9.5;SD:1x1@210/8,1x1@220/9,1x1@227.5/9.5|Mock meet: 3 attempts per lift, with competition commands. Opener about RPE 8, second about RPE 9. Take the third only if the second moved well, and skip it if the second grinds. Bench third: 122.5 to 125 by feel. These weights get rechecked after the 14 Feb max day.
-2027-03-08|A||
-2027-03-10|H|SQ:2x4@137.5/7;BP:2x5@95/7|Lighter week after the mock meet: easy sets, RPE 7.
-2027-03-11|H|SD:2x3@187.5/7|Lighter week after the mock meet: easy sets, RPE 7, no paused sumo.
-2027-03-13|H|BP:2x4@102.5/7|Lighter week after the mock meet: easy sets, RPE 7.
-2027-03-14|N|SQ:1x2@147.5/7,1x2@140/7;BP:1x2@105/7,1x2@100/7;SD:1x2@192.5/7,1x2@185/7|Sunday is the lighter day in the peak: all RPE 7 or easier.
+2027-02-27|H|BP:2x4@95/7|Kept light before tomorrow's mock meet.
+2027-02-28|T,N|SQ:1x1@160/8,1x1@167.5/9,1x1@172.5/9.5;BP:1x1@115/8,1x1@120/9,1x1@122.5/9.5;SD:1x1@210/8,1x1@220/9,1x1@227.5/9.5|Mock meet: 3 attempts per lift, with competition commands. Opener about RPE 8, second about RPE 9. Take the third only if the second moved well, and skip it if the second grinds. Bench third: 122.5 to 125 by feel. These weights get rechecked after the 14 Feb max day.
+2027-03-01|A||Light leg day after the mock meet: 2 sets each, no back extension.
+2027-03-03|A|SQ:1x4@150/8.5,2x4@137.5/7;BP:1x5@105/8.5,2x5@100/7
+2027-03-04|A|SD:1x3@205/8.5,2x3@187.5/7;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets, only if your back feels fine: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
+2027-03-06|A|BP:1x3@105/8,2x3@102.5/7.5
+2027-03-07|N|SQ:1x2@147.5/7,1x2@140/7;BP:1x2@105/7,1x2@100/7;SD:1x2@192.5/7,1x2@185/7|Sunday is the lighter day in the peak: all RPE 7 or easier.
+2027-03-08|L||Or rest if you feel tired.
+2027-03-10|L|SQ:3x3@152.5/8;BP:3x3@107.5/8
+2027-03-11|L|SD:2x3@205/8;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9. This is the last paused sumo before the meet.
+2027-03-13|L|BP:1x4@105/8,2x4@102.5/7.5
+2027-03-14|N|SQ:1x2@150/7,1x2@142.5/7;BP:1x2@107.5/7,1x2@102.5/7;SD:1x2@197.5/7,1x2@187.5/7|Sunday is the lighter day in the peak: all RPE 7 or easier.
 2027-03-15|L||Or rest if you feel tired.
-2027-03-17|L|SQ:3x3@152.5/8;BP:3x3@107.5/8
-2027-03-18|L|SD:2x3@200/8;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
-2027-03-20|L|BP:1x4@105/8,2x4@102.5/7.5
-2027-03-21|N|SQ:1x2@150/7,1x2@142.5/7;BP:1x2@107.5/7,1x2@102.5/7;SD:1x2@197.5/7,1x2@187.5/7|Sunday is the lighter day in the peak: all RPE 7 or easier.
+2027-03-17|L|SQ:1x1@160/8,3x2@152.5/7.5;BP:1x1@115/8,3x2@107.5/7.5
+2027-03-18|L|SD:1x1@212.5/8,2x2@202.5/7.5
+2027-03-20|L|BP:1x3@107.5/8,2x3@105/7.5
+2027-03-21|N|SQ:1x2@155/7.5,1x2@147.5/7;BP:1x2@110/7.5,1x2@105/7;SD:1x2@202.5/7.5,1x2@192.5/7|Peak Sunday: top doubles at RPE 7.5, then RPE 7.
 2027-03-22|L||Or rest if you feel tired.
-2027-03-24|L|SQ:1x1@160/8,3x2@152.5/7.5;BP:1x1@115/8,3x2@107.5/7.5
-2027-03-25|L|SD:1x1@212.5/8,2x2@200/7.5;PSD:1x3@0/9|Paused sumo deadlift after your sumo sets: 2-second pause just below the knee. Work up to 1 triple at RPE 9.
-2027-03-27|L|BP:1x3@107.5/8,2x3@105/7.5
-2027-03-28|N|SQ:1x2@155/7.5,1x2@147.5/7;BP:1x2@110/7.5,1x2@105/7;SD:1x2@202.5/7.5,1x2@192.5/7|Peak Sunday: top doubles at RPE 7.5, then RPE 7.
+2027-03-24|L|SQ:1x1@165/8.5,2x2@155/7.5;BP:1x1@117.5/8.5,2x2@110/7.5
+2027-03-25|L|SD:1x1@215/8.5,1x2@202.5/7.5
+2027-03-27|L|BP:1x3@110/8,2x3@107.5/7.5
+2027-03-28|N|SQ:1x2@155/7.5;BP:1x2@110/7.5;SD:1x2@202.5/7.5|Kept fresh for Wednesday's heavy singles: last Sunday's weights, one set each, RPE 7.5.
 2027-03-29|L||Or rest if you feel tired.
-2027-03-31|L|SQ:1x1@165/8.5,2x2@155/7.5;BP:1x1@117.5/8.5,2x2@110/7.5
-2027-04-01|L|SD:1x1@215/8.5,1x2@202.5/7.5
-2027-04-03|L|BP:1x3@110/8,2x3@107.5/7.5
-2027-04-04|N|SQ:1x2@155/7.5;BP:1x2@110/7.5;SD:1x2@202.5/7.5|Kept fresh for Wednesday's heavy singles: last Sunday's weights, one set each, RPE 7.5.
+2027-03-31|L|SQ:1x1@167.5/9,1x2@155/7.5;BP:1x1@120/9,1x2@110/7.5
+2027-04-01|L|SD:1x1@220/9
+2027-04-03|L|BP:1x2@112.5/8.5,1x2@107.5/7
+2027-04-04|N|SQ:2x2@140/7;BP:2x2@100/7|Taper: easy sets.
 2027-04-05|L||Or rest if you feel tired.
-2027-04-07|L|SQ:1x1@167.5/9,1x2@155/7.5;BP:1x1@120/9,1x2@110/7.5
-2027-04-08|L|SD:1x1@220/9
-2027-04-10|L|BP:1x2@112.5/8.5,1x2@107.5/7
-2027-04-11|N|SQ:2x2@140/7;BP:2x2@100/7|Taper: easy sets.
-2027-04-12|L||Or rest if you feel tired.
-2027-04-14|N|SQ:1x1@157.5/7.5,2x2@140/7;BP:1x1@112.5/7.5,2x2@100/7|No accessories from here to the meet.
-2027-04-15|N|SD:1x1@205/7.5
-2027-04-17|N|BP:3x2@100/7
-2027-04-18|N|SQ:2x2@140/7;SD:1x1@210/7;BP:2x3@87.5/5|Easy squat sets, the deadlift opener single, then easy bench.
-2027-04-21|N|SQ:1x1@160/7;BP:1x1@115/7|Squat and bench openers. Nothing else.
+2027-04-07|N|SQ:1x1@157.5/7.5,2x2@140/7;BP:1x1@112.5/7.5,2x2@100/7|No accessories from here to the meet.
+2027-04-08|N|SD:1x1@210/7|Sumo deadlift opener. Nothing else.
+2027-04-10|N|SQ:1x1@160/7;BP:1x1@115/7|Squat and bench openers. Nothing else. Sun 11 and Mon 12 are rest, meet on Tue 13 Apr.
 `;
 
 export const PLAN = RAW.trim().split('\n').map(line => {
@@ -122,7 +115,7 @@ export const PLAN = RAW.trim().split('\n').map(line => {
   });
   return { date, max: f.includes('M'), test: f.includes('T'), optional: !!opt, alt: opt && opt.includes('~') ? opt.split('~')[1] : null, acc, items, note: note || '' };
 });
-export const MEET_PLAN_DATE = '2027-04-25';
+export const MEET_PLAN_DATE = '2027-04-13';
 
 export const ACC_TEXT = { A: 'Your accessories', H: 'Half your accessory sets', L: '1 or 2 accessories, half the sets', N: 'No accessories' };
 
@@ -155,6 +148,7 @@ const LEG_DAYS = {
   '2026-12-29': { text: 'push: chest, shoulders, triceps', slots: [] },
   '2026-12-30': { text: 'pull: machines, cables and pull-ups, nothing that loads your lower back', slots: [] },
   '2026-12-31': { text: 'abs and forearms', slots: [] },
+  '2027-03-01': { text: 'light leg day, 2 sets each, no back extension: hip thrust, leg curl, leg extension, adductors, abs', slots: MON_LEGS.filter(x => !/back extension/.test(x.name.toLowerCase())) },
 };
 export const isLegMonday = p => !!p && p.acc !== 'N' && !p.items.length && parseDay(p.date).getDay() === 1;
 // The leg accessory slots for a day: a one-off leg day, Monday leg day, or null.
@@ -186,11 +180,11 @@ export function phaseOf(w) {
   if (w < 0) return 'Before the plan';
   if (w === 0) return 'Re-entry';
   if (w === 5 || w === 10) return 'Lighter week';
-  if (w === 12) return 'Mock meet, then a lighter week';
-  if (w >= 13 && w <= 16) return 'Peak';
-  if (w === 17) return 'Taper';
-  if (w === 18) return 'Meet week';
-  if (w > 18) return 'After the meet';
+  if (w === 11) return 'Mock meet';
+  if (w >= 12 && w <= 15) return 'Peak';
+  if (w === 16) return 'Taper';
+  if (w === 17) return 'Meet week';
+  if (w > 17) return 'After the meet';
   return 'Build';
 }
 export function weekDays(date) { const s = addDays(parseDay(PLAN_START), weekIndex(date) * 7); return [...Array(7)].map((_, i) => addDays(s, i)); }

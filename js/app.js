@@ -168,7 +168,7 @@ function vToday() {
   const t = today(), m = meetInfo();
   let h = `<div class="top"><span class="sp"></span><button class="iconbtn" data-act="settings" aria-label="Settings">${icon.gear}</button></div>
   <h1>${esc(fmtDate(t))}</h1>
-  <button class="meetline" data-tab="meet"><b>${m.days} days</b> to the meet · ${m.week >= 0 && m.week <= 18 ? `week ${m.week} · ${P.phaseOf(m.week).toLowerCase()}` : P.phaseOf(m.week)}</button>`;
+  <button class="meetline" data-tab="meet"><b>${m.days} days</b> to the meet · ${m.week >= 0 && m.week <= 17 ? `week ${m.week} · ${P.phaseOf(m.week).toLowerCase()}` : P.phaseOf(m.week)}</button>`;
   if (!S().sessions.length) h += `<div class="card"><h3>Bring in your Strong history</h3><p class="sub">In Strong: Settings, Export data, then pick the file here. It stays on this phone.</p><div style="margin-top:10px"><button class="btn pri full" data-act="import">Import Strong CSV</button></div></div>`;
   h += vWeek(t);
   h += `<button class="btn full" data-act="startEmpty" style="margin:8px 0 4px">Start an empty workout</button>`;
@@ -190,8 +190,8 @@ function vWeek(t) {
   const first = days[0], last = days[6];
   const byDay = d => S().sessions.filter(s => s.date.slice(0, 10) === ymd(d));
   const planOn = d => P.PLAN.find(p => p.date === ymd(d)) || null;
-  const title = ui.wk === 0 ? 'This week' : ui.wk === 1 ? 'Next week' : ui.wk === -1 ? 'Last week' : (wi >= 0 && wi <= 18 ? `Week ${wi}` : `${fmtDate(first, false)}`);
-  const firstPlan = P.PLAN[0].date, lastPlan = P.PLAN[P.PLAN.length - 1].date;
+  const title = ui.wk === 0 ? 'This week' : ui.wk === 1 ? 'Next week' : ui.wk === -1 ? 'Last week' : (wi >= 0 && wi <= 17 ? `Week ${wi}` : `${fmtDate(first, false)}`);
+  const firstPlan = P.PLAN[0].date, lastPlan = [P.PLAN[P.PLAN.length - 1].date, S().meet.date].sort().pop();
   let planned = 0, done = 0;
   let rows = '';
   const nextUp = P.nextPlanned(t);
@@ -208,7 +208,7 @@ function vWeek(t) {
     else if (hasPlan && past) st = `<span class="st miss">${p.optional ? 'Skipped' : 'Not logged'}</span>`;
     else if (p && p.optional) st = '<span class="st">Optional</span>';
     if (!p && !logs.length) {
-      rows += `<div class="day rest${isToday ? ' today' : ''}"><div class="dh"><b>${esc(C.dowShort(d.getDay()))} ${d.getDate()}</b><span class="sp mute small">${altFor ? `Rest, or the optional ${esc(fmtDate(parseDay(altFor.date)))} session` : 'Rest'}</span>${isToday ? '<span class="st now">Today</span>' : ''}</div></div>`;
+      rows += `<div class="day rest${isToday ? ' today' : ''}"><div class="dh"><b>${esc(C.dowShort(d.getDay()))} ${d.getDate()}</b><span class="sp mute small">${altFor ? `Rest, or the optional ${esc(fmtDate(parseDay(altFor.date)))} session` : k === S().meet.date ? '<b class="acc">Meet day</b>' : 'Rest'}</span>${isToday ? '<span class="st now">Today</span>' : ''}</div></div>`;
       continue;
     }
     let r = `<div class="dh"><b>${esc(C.dowShort(d.getDay()))} ${d.getDate()}</b><span class="sp"></span>${st}</div>`;
@@ -231,7 +231,7 @@ function vWeek(t) {
   const canPrev = ymd(addDays(first, -1)) >= (S().sessions[0] ? S().sessions[0].date.slice(0, 10) : firstPlan);
   const canNext = ymd(addDays(last, 1)) <= lastPlan;
   let h = `<div class="wkhead"><button data-act="wk" data-d="-1" aria-label="Previous week" ${canPrev ? '' : 'disabled'}>‹</button><h2>${esc(title)}</h2><button data-act="wk" data-d="1" aria-label="Next week" ${canNext ? '' : 'disabled'}>›</button></div>`;
-  h += `<p class="wksum">${esc(fmtDate(first, false))} to ${esc(fmtDate(last, false))}${wi >= 0 && wi <= 18 ? ' · ' + esc(P.phaseOf(wi)) : ''}${nLogged ? ` · ${nLogged} workout${nLogged > 1 ? 's' : ''} logged` : ''}${planned ? ` · ${done} of ${planned} planned done` : ''}${ui.wk ? ' · <button class="link" data-act="wk" data-d="0">Back to this week</button>' : ''}</p>`;
+  h += `<p class="wksum">${esc(fmtDate(first, false))} to ${esc(fmtDate(last, false))}${wi >= 0 && wi <= 17 ? ' · ' + esc(P.phaseOf(wi)) : ''}${nLogged ? ` · ${nLogged} workout${nLogged > 1 ? 's' : ''} logged` : ''}${planned ? ` · ${done} of ${planned} planned done` : ''}${ui.wk ? ' · <button class="link" data-act="wk" data-d="0">Back to this week</button>' : ''}</p>`;
   return h + rows;
 }
 
@@ -535,7 +535,7 @@ function vMeet() {
   if (M.dayMode) return vMeetDay();
   let h = `<h1>Meet</h1><div class="count"><div class="d big">${Math.max(0, m.days)}<small>${m.days === 1 ? 'day' : 'days'}</small></div>
   <p>${esc(fmtDate(m.md))} ${m.md.getFullYear()} · ILPF, Pesach${M.confirmed ? '' : ' · <span class="acc">date not confirmed</span>'}</p>
-  <div class="phase" aria-hidden="true">${[...Array(19)].map((_, w) => `<i class="${w === 18 ? 'm' : w >= 13 && w <= 16 ? 'p' : w === 17 ? 't' : w === 5 || w === 10 ? 'l' : 'b'}${w === m.week ? ' now' : ''}"></i>`).join('')}</div>
+  <div class="phase" aria-hidden="true">${[...Array(18)].map((_, w) => `<i class="${w === 17 ? 'm' : w >= 12 && w <= 15 ? 'p' : w === 16 ? 't' : w === 5 || w === 10 ? 'l' : 'b'}${w === m.week ? ' now' : ''}"></i>`).join('')}</div>
   <div class="phasekey"><span>Build</span><span>Peak</span><span>Taper</span><span class="acc">Meet</span></div>
   <div class="row" style="margin-top:12px"><label class="small mute" for="mdate">Meet date</label><input id="mdate" class="field" type="date" value="${esc(M.date)}" data-in="mdate" style="flex:1"><button class="chip" aria-pressed="${!!M.confirmed}" data-act="mconf">Confirmed</button></div></div>`;
   if (M.date !== P.MEET_PLAN_DATE) h += `<div class="card"><p style="margin:0">The program in the app still peaks for ${esc(fmtDate(parseDay(P.MEET_PLAN_DATE)))}. Send me the new date and I'll rebuild the peak and taper backward from it.</p></div>`;
@@ -547,7 +547,7 @@ function vMeet() {
     h += `<div class="att"><div class="n"><b>${esc(C.LIFT_LABEL[lk])}</b><small>est. max ${e ? Math.round(e) : '–'}</small></div>${at.map((w, k) => `<button data-act="att" data-l="${lk}" data-k="${k}"><b class="big">${fmtKg(w)}</b><small>${['Opener', '2nd', '3rd'][k]}${e ? ' · ' + Math.round(100 * w / e) + '%' : ''}</small></button>`).join('')}</div>`;
   }
   h += `<div class="att"><div class="n"><b>Total</b></div>${tot.map(t => `<div style="text-align:center"><b class="big" style="font-size:19px">${fmtKg(t)}</b></div>`).join('')}</div>
-  <p class="sub small">These are the targets in your plan, which expects your maxes to rise by April, so the percentages of today's estimated max look high for now. Aim for an opener you could triple on a bad day, about 90–92% of your max on the day. Tap any number to change it. We'll set the real ones together from week 12.</p></div>`;
+  <p class="sub small">These are the targets in your plan, which expects your maxes to rise by April, so the percentages of today's estimated max look high for now. Aim for an opener you could triple on a bad day, about 90–92% of your max on the day. Tap any number to change it. We'll set the real ones together after the 28 Feb mock meet.</p></div>`;
   h += `<h2>Warm-ups on the day</h2><div class="card">${['squat', 'bench', 'dead'].map(lk => { const o = attemptsFor(lk)[0]; return `<p style="margin:6px 0"><b>${esc(C.LIFT_LABEL[lk])}</b> <span class="mute">to ${fmtKg(o)}:</span> ${C.meetWarmups(o, lk === 'dead' ? 'dead' : lk).map(s => `${fmtKg(s.w)}×${s.r}`).join(', ')}</p>`; }).join('')}
   <p class="sub small">Take the last warm-up about 8–10 minutes before your opener. With a big flight, slow down between the last two.</p></div>`;
   h += `<button class="btn pri full" style="margin:8px 0 18px" data-act="meetDay">Open meet-day screen</button>`;

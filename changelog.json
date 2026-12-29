@@ -1,5 +1,12 @@
 [
   {
+    "version": "lifts-v54",
+    "date": "2026-12-29",
+    "lines": [
+      "New: after you press Finish, a Copy this workout for Claude button copies just that workout's sets with RPE and notes, what the plan had for that day, and your body weight from the last 7 days. Paste it in our chat. The plan didn't change."
+    ]
+  },
+  {
     "version": "lifts-v53",
     "date": "2026-12-29",
     "lines": [

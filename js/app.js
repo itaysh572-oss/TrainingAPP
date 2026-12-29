@@ -649,7 +649,20 @@ function finishWorkout() {
   render();
   sheet(head(a.editOf ? 'Workout updated' : 'Workout saved') + `<div class="stats"><div class="stat"><span>Time</span><b class="big">${sess.minutes}</b><small>min</small></div><div class="stat"><span>Sets</span><b class="big">${exs.reduce((t, e) => t + e.sets.filter(s => !s.warm).length, 0)}</b><small>work sets</small></div><div class="stat"><span>Volume</span><b class="big">${Math.round(vol / 100) / 10}</b><small>tonnes</small></div></div>
   ${prs.length ? `<div class="card" style="background:var(--card2)"><h3 class="acc">${prs.length} PR${prs.length > 1 ? 's' : ''}</h3>${prs.map(p => `<p style="margin:4px 0">${esc(p)}</p>`).join('')}</div>` : ''}
-  <button class="btn full" data-act="coach">Copy this week for Claude</button><button class="btn pri full" style="margin-top:8px" data-act="closeSheet">Done</button>`);
+  <button class="btn full" data-act="copySess" data-id="${esc(sess.id)}">Copy this workout for Claude</button><button class="btn full" style="margin-top:8px" data-act="coach">Copy this week for Claude</button><button class="btn pri full" style="margin-top:8px" data-act="closeSheet">Done</button>`);
+}
+
+/* ---------- copy for Claude ---------- */
+const setsText = ex => ex.sets.filter(x => x.done !== false).map(x => `${x.warm ? 'w ' : ''}${fmtKg(x.w)}x${x.r}${x.rpe ? '@' + x.rpe : ''}${x.note ? ' (' + x.note + ')' : ''}`).join(', ');
+function sessText(s) {
+  const out = [`Workout, ${fmtDate(parseDay(s.date))}: ${s.name}${s.minutes ? ` (${s.minutes} min)` : ''}${s.notes ? ' | ' + s.notes : ''}`];
+  const p = s.planDate && P.PLAN.find(x => x.date === s.planDate);
+  if (p) out.push(`Plan: ${p.items.map(it => `${display(it.name)} ${it.groups.map(g => `${g.sets}x${g.reps} @ ${kgText(g, it, p.date)} RPE ${g.rpe}`).join(', ')}`).join('; ')}${p.items.length ? '. ' : ''}${P.accLine(p)}.`);
+  for (const ex of s.exercises) out.push(`  ${display(ex.name)}: ${setsText(ex)}${ex.notes ? ' | ' + ex.notes : ''}`);
+  const tr = C.bodyTrend(S().body).filter(b => b.date >= ymd(addDays(today(), -6)));
+  const last = tr[tr.length - 1];
+  out.push('', last ? `Body weight, last 7 days: ${tr.map(b => `${b.date.slice(5)} ${b.kg}`).join(', ')} (7-day average ${last.avg.toFixed(1)} kg)` : 'Body weight: none logged in the last 7 days.');
+  return out.join('\n');
 }
 
 /* ---------- export / import ---------- */
@@ -725,6 +738,7 @@ const A = {
   exportCsv: () => shareFile(`lifts-${ymd(today())}.csv`, C.toStrongCSV(S().sessions), 'text/csv'),
   wipe: () => confirmSheet('Erase all data?', 'Deletes every workout, body weight entry and setting on this phone. Back up first if you might want them.', 'Erase everything', () => { checkpoint('wipe'); replace(store.defaults()); applyTheme(); render(); toast('Erased', { undo: true }); }),
   coach: () => copy(coachText(S(), today())),
+  copySess: t => { const s = S().sessions.find(x => x.id === t.dataset.id); if (s) copy(sessText(s)); else toast('That workout is no longer saved.'); },
   applySugg: t => { const r = weekReport(S(), today()).suggestions.find(s => s.id === t.dataset.id); if (!r) return; checkpoint('adjust'); store.state.offsets.push({ name: r.name, kg: r.kg, from: r.from, why: r.text }); store.state.dismissed.push(r.id); save(); render(); toast(`${display(r.name)} weights ${r.kg > 0 ? 'up' : 'down'} ${fmtKg(Math.abs(r.kg))} kg from here`, { undo: true }); },
   dismissSugg: t => { checkpoint('dismiss'); store.state.dismissed.push(t.dataset.id); save(); render(); },
   startPlan: t => {
